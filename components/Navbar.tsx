@@ -1,59 +1,62 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import {
+  User,
+  Briefcase,
+  LayoutGrid,
+  Layers,
+  MessageSquareQuote,
+  Mail,
+  Inbox,
+  ArrowLeft,
+} from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
-export default function Navbar() {
+interface NavbarProps {
+  profileImageUrl?: string | null;
+}
+
+export default function Navbar({ profileImageUrl }: NavbarProps) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
 
-  const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
-  const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    const checkTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
-    checkTheme();
-    const observer = new MutationObserver(checkTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
-
-  const sections = isAdmin
-    ? (['about', 'experience', 'projects', 'skills', 'testimonials', 'contact', 'messages'] as const)
-    : (['about', 'experience', 'projects', 'skills', 'testimonials', 'contact'] as const);
+  const sections = useMemo(
+    () =>
+      isAdmin
+        ? (['about', 'experience', 'projects', 'skills', 'testimonials', 'contact', 'messages'] as const)
+        : (['about', 'experience', 'projects', 'skills', 'testimonials', 'contact'] as const),
+    [isAdmin]
+  );
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      if (window.scrollY < 100) {
+        setActiveSection('about');
+        return;
+      }
+
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const r = el.getBoundingClientRect();
-          if (r.top <= 300 && r.bottom >= 300) { setActiveSection(id); break; }
+          if (r.top <= 300 && r.bottom >= 300) {
+            setActiveSection(id);
+            break;
+          }
         }
       }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, [sections]);
-
-  // Shadows: completely flat/removed in dark mode per user instruction
-  const btnShadow = isDark
-    ? 'none'
-    : '0 2px 8px rgba(0,0,0,0.08)';
-
-  const activeBtnShadow = isDark
-    ? 'none'
-    : '0 2px 12px rgba(0,0,0,0.12)';
-
-  // Navbar bar shadow
-  const headerShadow = isDark
-    ? 'none'
-    : '0 2px 12px rgba(0,0,0,0.08)';
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -61,31 +64,23 @@ export default function Navbar() {
       e.preventDefault();
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setActiveSection(sectionId);
-      if (isOpen) setIsOpen(false);
       window.history.pushState(null, '', `#${sectionId}`);
     }
   };
 
-  const getLinkClass = (section: string) => {
-    const isActive = activeSection === section;
-    return `px-3.5 py-2 rounded-xl transition-all duration-300 text-xs font-semibold border ${
-      isActive
-        ? 'text-[#222222] border-[#222222] font-bold bg-[#ffffff] shadow-sm dark:text-[#1d1f1e] dark:border-[#f4f4f5] dark:bg-[#f4f4f5]'
-        : 'text-[var(--text-muted)] border-[var(--border)]/50 bg-[var(--bg-card)] hover:text-[#222222] hover:border-[#222222]/40 dark:hover:text-[#f4f4f5] dark:hover:border-[#f4f4f5]/40'
-    }`;
-  };
-
-  const getMobileLinkClass = (section: string) => {
-    const isActive = activeSection === section;
-    return `block text-sm font-semibold px-4 py-3 rounded-xl transition border ${
-      isActive
-        ? 'text-[#222222] border-[#222222] font-bold bg-[#ffffff] dark:text-[#1d1f1e] dark:border-[#f4f4f5] dark:bg-[#f4f4f5]'
-        : 'text-[var(--text-muted)] border-[var(--border)]/50 bg-[var(--bg-card)] hover:text-[#222222] hover:border-[#222222]/40 dark:hover:text-[#f4f4f5] dark:hover:border-[#f4f4f5]/40'
-    }`;
+  /** Computes the macOS-style vertical wave transform and horizontal spacing based on distance from the hovered dock item. */
+  const getWaveClass = (index: number) => {
+    const base = 'transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]';
+    if (hoveredIndex === null) return `${base} translate-y-0 scale-100 mx-0`;
+    const distance = Math.abs(hoveredIndex - index);
+    if (distance === 0) return `${base} -translate-y-2.5 scale-125 mx-1 sm:mx-1.5 z-20`;
+    if (distance === 1) return `${base} -translate-y-1 scale-110 mx-0.5 z-10`;
+    if (distance === 2) return `${base} -translate-y-0.5 scale-[1.03] mx-0`;
+    return `${base} translate-y-0 scale-100 mx-0`;
   };
 
   const labels: Record<string, string> = {
-    about: 'About',
+    about: isAdmin ? 'Profile' : 'About',
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',
@@ -94,166 +89,158 @@ export default function Navbar() {
     messages: 'Messages',
   };
 
-  const mobileLabels: Record<string, string> = {
-    about: isAdmin ? 'Profile & About' : 'About Me',
-    experience: isAdmin ? 'Timeline & Experience' : 'Experience & Education',
-    projects: isAdmin ? 'Manage Projects' : 'Featured Projects',
-    skills: isAdmin ? 'Technical Skills' : 'Technical Expertise',
-    testimonials: isAdmin ? 'Recommendations' : 'Testimonials',
-    contact: isAdmin ? 'Contact Info' : 'Get In Touch',
-    messages: 'Visitor Messages',
+  const icons: Record<string, React.ReactNode> = {
+    about: <User className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    experience: <Briefcase className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    projects: <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    skills: <Layers className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    testimonials: <MessageSquareQuote className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    contact: <Mail className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    messages: <Inbox className="w-[18px] h-[18px]" strokeWidth={1.85} />,
   };
 
+  const tooltipClass =
+    'pointer-events-none hidden sm:block absolute -top-12 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-md bg-[#1a1a1a] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] opacity-0 translate-y-1 group-hover/dock:opacity-100 group-hover/dock:translate-y-0 transition-all duration-200 z-30';
+
+  const themeIndex = sections.length + 1;
+  const viewSiteIndex = sections.length + 2;
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 py-2 ${
-        scrolled ? 'bg-[var(--bg)]/80 border-b border-[var(--border)]/30' : 'bg-transparent border-b border-transparent'
-      }`}
-      style={scrolled ? { boxShadow: headerShadow } : {}}
+    <nav
+      aria-label="Primary"
+      className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between">
-
-        {/* Brand */}
-        <a
-          href={isAdmin ? "#about" : "#about"}
-          onClick={(e) => handleLinkClick(e, 'about')}
-          className="group flex items-center gap-1 font-extrabold text-base sm:text-lg tracking-wider"
+      <div
+        onMouseLeave={() => setHoveredIndex(null)}
+        className={`flex items-center py-1.5 sm:py-2 rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out overflow-visible bg-white/85 border-[#e2e2e2] hover:border-[#d0d0d0] shadow-[0_10px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#242726]/85 dark:border-[#3d4240] dark:hover:border-[#4b514e] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] ${
+          hoveredIndex !== null ? 'gap-1 sm:gap-1.5 px-3 sm:px-4' : 'gap-0.5 sm:gap-1 px-2 sm:px-3'
+        }`}
+      >
+        {/* Left: Profile Avatar / Brand */}
+        <div
+          onMouseEnter={() => setHoveredIndex(0)}
+          className="relative group/dock shrink-0"
         >
-          <span className="text-[#222222] dark:text-[#f4f4f5] group-hover:opacity-90 transition">Eyosiyas</span>
-          <span className="text-[#222222] dark:text-[#f4f4f5] text-lg sm:text-xl group-hover:scale-125 transition duration-300">.</span>
-          <span
-            className="text-[10px] uppercase tracking-widest font-mono hidden sm:inline-block ml-1 px-2.5 py-1 rounded-lg border border-[var(--border)]/50 text-[var(--text-muted)] bg-[var(--bg-card)]"
-            style={{ boxShadow: btnShadow }}
-          >
-            {isAdmin ? 'Admin' : 'Dev'}
+          <span aria-hidden="true" className={tooltipClass}>
+            {isAdmin ? 'Admin' : 'Eyosiyas'}
           </span>
-        </a>
-
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1.5">
-          {sections.map((s) => (
-            <a
-              key={s}
-              href={`#${s}`}
-              onClick={(e) => handleLinkClick(e, s)}
-              className={getLinkClass(s)}
-              style={{ boxShadow: activeSection === s ? activeBtnShadow : btnShadow }}
-            >
-              {labels[s]}
-            </a>
-          ))}
-        </nav>
-
-        {/* Desktop Right */}
-        <div className="hidden md:flex items-center gap-2.5">
-          <ThemeToggle />
-
-          {/* Key / Lock icon: ONLY visible on public portfolio, REMOVED from admin */}
-          {!isAdmin && (
-            <a
-              href="/admin"
-              title="Admin Dashboard"
-              aria-label="Admin"
-              className="p-2.5 rounded-xl border border-[var(--border)]/50 bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[#222222] hover:border-[#222222]/40 dark:hover:text-[#f4f4f5] dark:hover:border-[#f4f4f5]/40 transition-all duration-300"
-              style={{ boxShadow: btnShadow }}
-            >
-              <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-              </svg>
-            </a>
-          )}
-
-          {/* Let's Connect button: ONLY visible on public portfolio, REMOVED from admin */}
-          {!isAdmin ? (
-            <a
-              href="#contact"
-              onClick={(e) => handleLinkClick(e, 'contact')}
-              className="px-4 py-2.5 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white text-xs font-bold tracking-wide transition-all duration-300 shadow-md"
-              style={{ boxShadow: isDark ? 'none' : '0 2px 8px rgba(0,0,0,0.15)' }}
-            >
-              Let&apos;s Connect
-            </a>
-          ) : (
-            <a
-              href="/"
-              title="View Public Portfolio"
-              className="px-3.5 py-2 rounded-xl border border-[var(--border)]/50 bg-[var(--bg-card)] hover:border-[#222222] dark:hover:border-[#f4f4f5] text-[var(--text)] text-xs font-bold tracking-wide transition-all duration-300 shadow-xs flex items-center gap-1.5"
-              style={{ boxShadow: btnShadow }}
-            >
-              <span>← View Site</span>
-            </a>
-          )}
-        </div>
-
-        {/* Mobile Right */}
-        <div className="md:hidden flex items-center gap-2">
-          <ThemeToggle />
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
-            className="focus:outline-none p-2.5 rounded-xl border border-[var(--border)]/50 bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] transition"
-            style={{ boxShadow: btnShadow }}
-          >
-            <svg className="w-5 h-5 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
-              {isOpen
-                ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                : <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Dropdown */}
-      {isOpen && (
-        <div className="md:hidden backdrop-blur-2xl border-b px-5 py-5 space-y-2.5 animate-in slide-in-from-top duration-300 bg-[var(--bg-card)]/95 border-[var(--border)]/40"
-          style={{ boxShadow: headerShadow }}
-        >
-          {sections.map((s) => (
-            <a
-              key={s}
-              href={`#${s}`}
-              onClick={(e) => handleLinkClick(e, s)}
-              className={getMobileLinkClass(s)}
-              style={{ boxShadow: activeSection === s ? activeBtnShadow : btnShadow }}
-            >
-              {mobileLabels[s]}
-            </a>
-          ))}
-          <div className="pt-3 flex items-center gap-2.5 border-t border-[var(--border)]/30">
-            {/* On public site: show Admin link and Let's Connect */}
-            {!isAdmin ? (
-              <>
-                <a
-                  href="/admin"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center px-4 py-3 rounded-xl border border-[var(--border)]/50 bg-[var(--bg-card)] text-sm font-semibold text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] transition"
-                  style={{ boxShadow: btnShadow }}
-                >
-                  Admin
-                </a>
-                <a
-                  href="#contact"
-                  onClick={(e) => handleLinkClick(e, 'contact')}
-                  className="flex-1 py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-center text-xs"
-                  style={{ boxShadow: isDark ? 'none' : '0 2px 8px rgba(0,0,0,0.15)' }}
-                >
-                  Let&apos;s Connect
-                </a>
-              </>
-            ) : (
-              /* On admin panel: remove Admin key and remove Let's Connect, provide clean Back to Site */
-              <a
+          <div className={getWaveClass(0)}>
+            {isAdmin ? (
+              <Link
                 href="/"
-                onClick={() => setIsOpen(false)}
-                className="w-full py-3 rounded-xl border border-[var(--border)]/50 bg-[var(--bg-card)] text-[var(--text)] font-bold text-center text-xs hover:border-[#222222] dark:hover:border-[#f4f4f5] transition"
-                style={{ boxShadow: btnShadow }}
+                aria-label="Back to portfolio"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center active:scale-95 transition-transform duration-150"
               >
-                ← Return to Public Portfolio
+                <span className="w-8 h-9 sm:w-9 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-xs bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-xs">
+                  E.
+                </span>
+              </Link>
+            ) : (
+              <a
+                href="#about"
+                onClick={(e) => handleLinkClick(e, 'about')}
+                aria-label="Back to top"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center active:scale-95 transition-transform duration-150"
+              >
+                {profileImageUrl ? (
+                  <img
+                    src={profileImageUrl}
+                    alt="Eyosiyas"
+                    className="w-8 h-9 sm:w-9 sm:h-10 rounded-xl object-cover object-top border border-[var(--border)] shadow-xs"
+                  />
+                ) : (
+                  <span className="w-8 h-9 sm:w-9 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-xs bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-xs">
+                    E.
+                  </span>
+                )}
               </a>
             )}
           </div>
         </div>
-      )}
-    </header>
+
+        <span aria-hidden="true" className="w-px h-6 mx-1 sm:mx-1.5 shrink-0 bg-[var(--border)]" />
+
+        {/* Middle: Section Navigation Icons */}
+        <div
+          className={`flex items-center shrink-0 transition-all duration-300 ease-out ${
+            hoveredIndex !== null ? 'gap-1 sm:gap-1.5' : 'gap-0.5 sm:gap-1'
+          }`}
+        >
+          {sections.map((s, idx) => {
+            const itemIndex = idx + 1;
+            const isActive = activeSection === s;
+            return (
+              <div
+                key={s}
+                onMouseEnter={() => setHoveredIndex(itemIndex)}
+                className="relative group/dock shrink-0"
+              >
+                <span aria-hidden="true" className={tooltipClass}>
+                  {labels[s]}
+                </span>
+                <div className={getWaveClass(itemIndex)}>
+                  <a
+                    href={`#${s}`}
+                    onClick={(e) => handleLinkClick(e, s)}
+                    aria-label={labels[s]}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 ${
+                      isActive
+                        ? 'bg-[#222222]/[0.04] text-[#111111] dark:bg-[#f4f4f5]/[0.07] dark:text-[#f4f4f5]'
+                        : 'text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]'
+                    }`}
+                  >
+                    {icons[s]}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1.5 w-1 h-1 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"
+                      />
+                    )}
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <span aria-hidden="true" className="w-px h-6 mx-1 sm:mx-1.5 shrink-0 bg-[var(--border)]" />
+
+        {/* Right: Theme Toggle & Admin View Site */}
+        <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+          <div
+            onMouseEnter={() => setHoveredIndex(themeIndex)}
+            className="relative group/dock shrink-0"
+          >
+            <span aria-hidden="true" className={tooltipClass}>
+              Theme
+            </span>
+            <div className={getWaveClass(themeIndex)}>
+              <ThemeToggle variant="dock" />
+            </div>
+          </div>
+
+          {isAdmin && (
+            <div
+              onMouseEnter={() => setHoveredIndex(viewSiteIndex)}
+              className="relative group/dock shrink-0"
+            >
+              <span aria-hidden="true" className={tooltipClass}>
+                View Site
+              </span>
+              <div className={getWaveClass(viewSiteIndex)}>
+                <Link
+                  href="/"
+                  aria-label="View Public Portfolio"
+                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]"
+                >
+                  <ArrowLeft className="w-[18px] h-[18px]" strokeWidth={1.85} />
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </nav>
   );
 }

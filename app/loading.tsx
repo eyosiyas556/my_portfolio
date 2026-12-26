@@ -2,10 +2,10 @@ export default function Loading() {
   return (
     <div className="min-h-screen bg-[var(--bg)] overflow-x-hidden">
 
-      {/* Navbar placeholder */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-16 bg-[var(--bg-card)]/80 border-b border-[var(--border)] backdrop-blur-md" />
+      {/* Bottom dock placeholder */}
+      <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 h-13 w-80 rounded-2xl bg-[var(--bg-card)]/80 border border-[var(--border)] backdrop-blur-md" />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-28 space-y-16">
+      <main className="w-[90%] md:w-[91.2%] max-w-[1055px] mx-auto px-4 sm:px-6 pt-14 pb-28 space-y-16">
 
         {/* ── Hero skeleton ─────────────────────────────── */}
         <section className="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 md:gap-12">

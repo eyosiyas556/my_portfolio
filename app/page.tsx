@@ -2,12 +2,15 @@ import { connection } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import ContactForm from '@/components/ContactForm';
 import TypewriterTitle from '@/components/TypewriterTitle';
+import ExpandableBio from '@/components/ExpandableBio';
 import Navbar from '@/components/Navbar';
 import MapEmbed from '@/components/MapEmbed';
 import CopyEmail from '@/components/CopyEmail';
 import RevealOnScroll from '@/components/RevealOnScroll';
 import LiveReload from '@/components/LiveReload';
 import SkillsSection from '@/components/SkillsSection';
+import GitHubContributions from '@/components/GitHubContributions';
+import { fetchGitHubContributions } from '@/lib/github';
 import { FaGithub, FaLinkedin, FaTelegram, FaInstagram } from 'react-icons/fa';
 import { Mail, MapPin, Briefcase } from 'lucide-react';
 
@@ -56,153 +59,107 @@ export default async function Home() {
     phone: contactInfo?.phone ?? '',
   };
 
+  const githubContributions = await fetchGitHubContributions(safeProfile.github_url);
+
   return (
     <div className="min-h-screen overflow-x-hidden transition-colors duration-300 bg-[var(--bg)] text-[var(--text)]">
 
-      {/* Fixed Navbar */}
-      <Navbar />
+      {/* Floating Bottom Dock Navbar */}
+      <Navbar profileImageUrl={safeProfile.profile_image_url} />
       <LiveReload />
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-20 sm:pb-28 space-y-10 sm:space-y-16">
+      <main className="w-[90%] md:w-[91.2%] max-w-[1055px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 sm:pb-24 space-y-10 sm:space-y-16">
 
         {/* ── Hero ────────────────────────────────────────────── */}
-        <section id="about" className="scroll-mt-28 py-2 sm:py-6 flex flex-col md:flex-row items-center md:items-start justify-between gap-8 md:gap-12">
+        <section id="about" className="scroll-mt-28 py-2 sm:py-6 flex flex-col space-y-8 sm:space-y-10">
 
-          <div className="flex-1 space-y-4 text-center md:text-left w-full">
-
-            {/* ASTU Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm tracking-wide bg-[#ffffff] border border-[#dcdcdc] text-[#222222] dark:bg-[#292c2b] dark:border-[#3d4240] dark:text-[#f4f4f5]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#222222] dark:bg-[#f4f4f5] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#222222] dark:bg-[#f4f4f5]"></span>
-              </span>
-              Software Engineering Student at ASTU
-            </div>
-
-            {/* MOBILE ONLY: Title first, then Image & Socials cleanly separated */}
-            <div className="space-y-4 md:space-y-0">
-              <div className="w-full text-[var(--text)] flex justify-center md:justify-start relative z-10">
-                <TypewriterTitle
-                  fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
-                  title={safeProfile.title || 'Full-Stack Developer'}
-                />
-              </div>
-
-              {safeProfile.profile_image_url && (
-                <div className="md:hidden relative pt-2 pb-2 flex flex-col items-center justify-center space-y-3 z-10">
-                  <div className="relative">
-                    <div className="hidden dark:block absolute -inset-1 bg-white/5 rounded-3xl blur-xl opacity-20"></div>
-                    <div className="relative w-40 h-40 sm:w-52 sm:h-52 rounded-3xl overflow-hidden border-2 border-[#dcdcdc] dark:border-[#3d4240] shadow-xl group bg-[var(--bg-card)]">
-                      <img
-                        src={safeProfile.profile_image_url}
-                        alt={safeProfile.full_name || 'Eyosiyas'}
-                        className="w-full h-full object-cover object-top group-hover:scale-110 transition duration-700 ease-out"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/70 via-transparent to-transparent"></div>
-                      <div className="absolute bottom-2 left-2 right-2 px-2.5 py-1 rounded-xl backdrop-blur-md flex items-center justify-between text-[11px] font-medium shadow-md bg-white/90 dark:bg-[#292c2b] border border-[#dcdcdc] dark:border-[#3d4240] text-[var(--text)]">
-                        <span className="flex items-center gap-1.5 font-medium">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#222222] dark:bg-white opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#222222] dark:bg-white"></span>
-                          </span>
-                          Coding &amp; Building
-                        </span>
-                        <span className="text-[#222222] dark:text-[#f4f4f5] font-mono font-bold">ASTU</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Social Icons Under Profile Picture (Mobile) */}
-                  <div className="flex items-center justify-center gap-3.5 pt-1">
-                    {safeProfile.github_url && (
-                      <a href={safeProfile.github_url} target="_blank" aria-label="GitHub"
-                        className="p-2.5 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] shadow-sm">
-                        <FaGithub className="w-4 h-4" />
-                      </a>
-                    )}
-                    {safeProfile.linkedin_url && (
-                      <a href={safeProfile.linkedin_url} target="_blank" aria-label="LinkedIn"
-                        className="p-2.5 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#0A66C2] shadow-sm">
-                        <FaLinkedin className="w-4 h-4" />
-                      </a>
-                    )}
-                    {safeProfile.telegram_url && (
-                      <a href={safeProfile.telegram_url} target="_blank" aria-label="Telegram"
-                        className="p-2.5 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#229ED9] shadow-sm">
-                        <FaTelegram className="w-4 h-4" />
-                      </a>
-                    )}
-                    {safeProfile.instagram_url && (
-                      <a href={safeProfile.instagram_url} target="_blank" aria-label="Instagram"
-                        className="p-2.5 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#E4405F] shadow-sm">
-                        <FaInstagram className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <p className="text-sm sm:text-lg max-w-2xl leading-relaxed text-[var(--text-muted)] font-medium px-2 md:px-0 pt-2">
-              {safeProfile.bio || 'Driven software engineering student at ASTU specializing in full-stack web development and backend architecture. I build scalable, secure enterprise solutions and high-performance web applications designed to solve real-world problems and drive operational efficiency.'}
-            </p>
+          {/* Top Full-Width Heading */}
+          <div className="w-full text-[var(--text)] text-center md:text-left">
+            <TypewriterTitle
+              fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
+              title={safeProfile.title || 'Full-Stack Developer'}
+            />
           </div>
 
-          {/* DESKTOP ONLY: Profile Picture + Clean Gap + Social Icons right beneath it */}
-          {safeProfile.profile_image_url && (
-            <div className="hidden md:flex shrink-0 flex-col items-center justify-center pt-4 md:pt-0">
-              <div className="relative">
-                <div className="hidden dark:block absolute -inset-1 bg-white/5 rounded-3xl blur-xl opacity-20"></div>
-                <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-3xl overflow-hidden border-2 border-[#dcdcdc] dark:border-[#3d4240] shadow-xl group bg-[var(--bg-card)]">
+          {/* Hero Content on Normal Page Background */}
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
+
+            {/* Left: Profile Picture */}
+            {safeProfile.profile_image_url && (
+              <div className="shrink-0 flex items-center justify-center">
+                <div className="relative w-48 h-52 sm:w-56 sm:h-60 md:w-[228px] md:h-[244px] rounded-none overflow-hidden border border-[var(--border)] shadow-md group bg-[var(--bg-card)]">
                   <img
                     src={safeProfile.profile_image_url}
                     alt={safeProfile.full_name || 'Eyosiyas'}
-                    className="w-full h-full object-cover object-top group-hover:scale-110 transition duration-700 ease-out"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/70 via-transparent to-transparent"></div>
-                  <div className="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl backdrop-blur-md flex items-center justify-between text-xs font-medium shadow-md bg-white/90 dark:bg-[#292c2b] border border-[#dcdcdc] dark:border-[#3d4240] text-[var(--text)]">
-                    <span className="flex items-center gap-1.5 font-medium">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#222222] dark:bg-white opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#222222] dark:bg-white"></span>
-                      </span>
-                      Coding &amp; Building
-                    </span>
-                    <span className="text-[#222222] dark:text-[#f4f4f5] font-mono font-bold">ASTU</span>
-                  </div>
                 </div>
               </div>
+            )}
 
-              {/* Desktop Social Icons with professional gap from picture */}
-              <div className="flex items-center gap-3.5 pt-5">
-                {safeProfile.github_url && (
-                  <a href={safeProfile.github_url} target="_blank" aria-label="GitHub"
-                    className="p-3 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] shadow-sm">
-                    <FaGithub className="w-5 h-5" />
+            {/* Right: Pill, Bio, CTA Buttons & Social Icons */}
+            <div className="flex-1 flex flex-col justify-between md:min-h-[244px] space-y-5 text-center md:text-left">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] shadow-xs">
+                  <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                  <span>ASTU • {safeContact.location} • Software Engineering</span>
+                </div>
+
+                <ExpandableBio bio={safeProfile.bio} />
+              </div>
+
+              {/* Bottom Row: Action Buttons + Social Icons */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[var(--bg-card)]/60 text-[var(--text)] border border-[#222222]/30 dark:border-[#f4f4f5]/30 hover:border-[#222222] dark:hover:border-[#f4f4f5] hover:bg-[var(--bg-card)]"
+                  >
+                    View Projects <span aria-hidden="true">→</span>
                   </a>
-                )}
-                {safeProfile.linkedin_url && (
-                  <a href={safeProfile.linkedin_url} target="_blank" aria-label="LinkedIn"
-                    className="p-3 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#0A66C2] shadow-sm">
-                    <FaLinkedin className="w-5 h-5" />
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#1a1a1a] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white shadow-sm hover:scale-[1.02]"
+                  >
+                    Let&apos;s Connect <span aria-hidden="true">→</span>
                   </a>
-                )}
-                {safeProfile.telegram_url && (
-                  <a href={safeProfile.telegram_url} target="_blank" aria-label="Telegram"
-                    className="p-3 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#229ED9] shadow-sm">
-                    <FaTelegram className="w-5 h-5" />
-                  </a>
-                )}
-                {safeProfile.instagram_url && (
-                  <a href={safeProfile.instagram_url} target="_blank" aria-label="Instagram"
-                    className="p-3 rounded-xl border transition-all duration-300 hover:scale-110 bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#E4405F] shadow-sm">
-                    <FaInstagram className="w-5 h-5" />
-                  </a>
-                )}
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  {[
+                    { url: safeProfile.github_url, label: 'GitHub', hover: 'hover:text-[#222222] dark:hover:text-[#f4f4f5]', icon: <FaGithub className="w-4 h-4" /> },
+                    { url: safeProfile.linkedin_url, label: 'LinkedIn', hover: 'hover:text-[#0A66C2]', icon: <FaLinkedin className="w-4 h-4" /> },
+                    { url: safeProfile.telegram_url, label: 'Telegram', hover: 'hover:text-[#229ED9]', icon: <FaTelegram className="w-4 h-4" /> },
+                    { url: safeProfile.instagram_url, label: 'Instagram', hover: 'hover:text-[#E4405F]', icon: <FaInstagram className="w-4 h-4" /> },
+                  ]
+                    .filter((item) => Boolean(item.url))
+                    .map((item) => (
+                      <div key={item.label} className="relative group/social">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-md bg-[#1a1a1a] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] opacity-0 translate-y-1 group-hover/social:opacity-100 group-hover/social:translate-y-0 group-focus-within/social:opacity-100 group-focus-within/social:translate-y-0 transition-all duration-200 z-20"
+                        >
+                          {item.label}
+                        </span>
+                        <a
+                          href={item.url!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={item.label}
+                          className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-110 bg-[var(--bg-card)] border-[var(--border)] group-hover/social:border-[#222222]/50 dark:group-hover/social:border-[#f4f4f5]/50 text-[var(--text)] ${item.hover} shadow-xs group-hover/social:shadow-md`}
+                        >
+                          <span className="transition-transform duration-300 group-hover/social:rotate-6">
+                            {item.icon}
+                          </span>
+                        </a>
+                      </div>
+                    ))}
+                </div>
               </div>
             </div>
-          )}
+
+          </div>
         </section>
 
         {/* ── Experience & Timeline ───────────────────────────── */}
@@ -255,13 +212,6 @@ export default async function Home() {
                 </div>
               </div>
             )}
-
-            {/* View Projects CTA Button moved here */}
-            <div className="pt-2">
-              <a href="#projects" className="inline-block px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl font-bold text-center text-sm sm:text-base transition-all duration-300 bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white dark:hover:opacity-95 hover:scale-105 shadow-lg shadow-black/10 dark:shadow-black/20">
-                View Projects →
-              </a>
-            </div>
           </section>
         </RevealOnScroll>
 
@@ -278,52 +228,28 @@ export default async function Home() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-y-5 md:gap-x-[5.8%]">
               {projects.map((project: any) => (
-                <div
-                  key={project.id}
-                  className="relative rounded-2xl overflow-hidden border transition-all duration-500 flex flex-col justify-between group min-h-[380px] sm:min-h-[400px] border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 hover:shadow-xl bg-[var(--bg-card)] shadow-md"
-                >
-                  {/* Background Project Image - Crystal Clear (No Blur) */}
-                  {project.image_url ? (
-                    <div className="absolute inset-0 z-0">
-                      <img
-                        src={project.image_url}
-                        alt={project.title}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out opacity-100 dark:opacity-85"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-[var(--bg-card)]/75 to-transparent"></div>
-                    </div>
-                  ) : (
-                    <div className="absolute inset-0 z-0 bg-gradient-to-br from-[var(--bg-card)] via-[var(--bg)] dark:to-[#292c2b]/30"></div>
-                  )}
-
-                  <div className="relative z-10 p-5 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
-                    <div className="flex justify-between items-start">
-                      <span className="px-3 py-1 rounded-full text-[10px] font-mono tracking-wider shadow-sm bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] font-semibold backdrop-blur-md">
-                        ENTERPRISE SYSTEM
-                      </span>
-                    </div>
-
-                    <div className="space-y-2.5 pt-4 sm:pt-6">
-                      <h3 className="text-lg sm:text-2xl font-extrabold transition text-[var(--text)] group-hover:text-[#222222] dark:group-hover:text-[#f4f4f5] drop-shadow-md">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm leading-relaxed max-h-28 sm:max-h-32 overflow-y-auto pr-1 text-[var(--text)] bg-[var(--bg-card)]/90 border border-[var(--border)] p-3 rounded-xl shadow-sm font-normal backdrop-blur-md">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div className="space-y-4 pt-2">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech_stack?.map((tech: string, i: number) => (
-                          <span key={i} className="text-[11px] sm:text-xs px-2.5 py-1 rounded-md font-mono shadow-sm bg-[var(--bg-card)]/90 text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)] font-medium backdrop-blur-md">
-                            {tech}
-                          </span>
-                        ))}
+                <div key={project.id} className="w-full mx-auto flex flex-col space-y-2.5 group">
+                  <div
+                    className="group/card w-full relative rounded-2xl overflow-hidden border transition-all duration-500 flex flex-col justify-between min-h-[268px] sm:min-h-[292px] border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 hover:shadow-xl bg-[var(--bg-card)] shadow-md"
+                  >
+                    {/* Background Project Image - Crystal Clear (No Blur) */}
+                    {project.image_url ? (
+                      <div className="absolute inset-0 z-0">
+                        <img
+                          src={project.image_url}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out opacity-100"
+                        />
                       </div>
+                    ) : (
+                      <div className="absolute inset-0 z-0 bg-gradient-to-br from-[var(--bg-card)] via-[var(--bg)] dark:to-[#292c2b]/30"></div>
+                    )}
 
-                      <div className="flex items-center gap-3 text-xs sm:text-sm font-medium pt-3 border-t -mx-5 sm:-mx-8 -mb-5 sm:-mb-8 p-4 sm:p-6 border-[var(--border)] bg-[var(--bg-card)]/90 backdrop-blur-md">
+                    <div className="relative z-10 px-5 pt-5 pb-3 sm:px-6 sm:pt-6 sm:pb-3.5 flex-1 flex flex-col justify-end">
+
+                      <div className="flex items-center gap-3 text-xs sm:text-sm font-medium pt-1">
                         {project.github_url && (
                           <a href={project.github_url} target="_blank"
                             className="flex items-center gap-1.5 transition rounded-xl border px-3 py-2 text-[var(--text)] bg-[var(--bg-card)] border-[var(--border)] hover:border-[#222222] dark:hover:border-[#f4f4f5] shadow-sm">
@@ -332,13 +258,65 @@ export default async function Home() {
                           </a>
                         )}
                         {project.live_url && (
-                          <a href={project.live_url} target="_blank"
-                            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl transition font-bold ml-auto shadow-md bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white dark:hover:opacity-95">
-                            Live Preview →
+                          <a
+                            href={project.live_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Live preview of ${project.title}`}
+                            title="Live Preview"
+                            className="ml-auto w-16 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-105 opacity-100 md:opacity-0 md:translate-y-1 md:pointer-events-none md:group-hover/card:opacity-100 md:group-hover/card:translate-y-0 md:group-hover/card:pointer-events-auto md:focus-visible:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:pointer-events-auto bg-white/35 text-[#111111] border border-white/60 hover:bg-white/55 dark:bg-white/25 dark:text-[#111111] dark:border-white/40 dark:hover:bg-white/40 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.35)] group/btn"
+                          >
+                            <svg
+                              className="w-6 h-6 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.75)]"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.35"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M5 19L19 5" />
+                              <path d="M9.5 5H19V14.5" />
+                            </svg>
                           </a>
                         )}
                       </div>
                     </div>
+                  </div>
+
+                  <div className="space-y-2 px-1 pt-0.5">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight transition text-[var(--text)] group-hover:text-[#222222] dark:group-hover:text-[#f4f4f5] pb-2 border-b border-[var(--border)]/70">
+                      {project.title}
+                    </h3>
+
+                    {(project.tech_stack?.length > 0 || project.live_url) && (
+                      <div className="flex items-start justify-between gap-3 pt-0.5">
+                        {project.tech_stack?.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 min-w-0">
+                            {project.tech_stack.map((tech: string, i: number) => (
+                              <span
+                                key={i}
+                                className="inline-block text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-[var(--bg-card)] text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)] shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:border-[#222222]/50 dark:hover:border-[#f4f4f5]/50 hover:shadow-md cursor-default"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {project.live_url && (
+                          <a
+                            href={project.live_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm sm:text-base font-normal text-[#222222] dark:text-[#f4f4f5] hover:underline underline-offset-4 transition shrink-0 ml-auto -mt-0.5"
+                          >
+                            view site →
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -350,6 +328,13 @@ export default async function Home() {
         <RevealOnScroll>
           <SkillsSection skills={skills} />
         </RevealOnScroll>
+
+        {/* ── GitHub Contributions ──────────────────────────────── */}
+        {githubContributions && (
+          <RevealOnScroll>
+            <GitHubContributions data={githubContributions} />
+          </RevealOnScroll>
+        )}
 
         {/* ── Testimonials / Recommendations ───────────────────── */}
         {testimonials.length > 0 && (
@@ -424,15 +409,15 @@ export default async function Home() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-              {/* Left: Contact Form Card (Spans full width on mobile, 7 cols on desktop) */}
-              <div className="lg:col-span-7 rounded-2xl p-5 sm:p-7 space-y-5 shadow-lg flex flex-col justify-between transition-all duration-300 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40">
+              {/* Left: Contact Form Card (Spans full width on mobile, 6 cols on desktop) */}
+              <div className="lg:col-span-6 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg flex flex-col justify-between transition-all duration-300 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40">
                 <div>
-                  <h3 className="text-base font-bold mb-1 text-[var(--text)]">Send a Message</h3>
+                  <h3 className="text-base font-bold mb-0.5 text-[var(--text)]">Send a Message</h3>
                   <p className="text-xs text-[var(--text-muted)]">Have a project in mind or want to collaborate? Drop me a note below.</p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="flex items-center gap-3 p-3 rounded-xl border bg-[var(--bg)] border-[var(--border)] shadow-sm group hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 transition-colors">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="flex items-center gap-3 p-2.5 rounded-xl border bg-[var(--bg)] border-[var(--border)] shadow-sm group hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 transition-colors">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[#222222]/5 dark:bg-[#f4f4f5]/10 border border-[#222222]/10 dark:border-[#f4f4f5]/20 text-[#222222] dark:text-[#f4f4f5] shadow-xs group-hover:scale-105 transition-transform">
                       <Mail className="w-4 h-4 stroke-[2]" />
                     </div>
@@ -445,7 +430,7 @@ export default async function Home() {
                     <CopyEmail email={safeContact.email} />
                   </div>
 
-                  <div className="flex items-center gap-3 p-3 rounded-xl border bg-[var(--bg)] border-[var(--border)] shadow-sm group hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 transition-colors">
+                  <div className="flex items-center gap-3 p-2.5 rounded-xl border bg-[var(--bg)] border-[var(--border)] shadow-sm group hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 transition-colors">
                     <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[#222222]/5 dark:bg-[#f4f4f5]/10 border border-[#222222]/10 dark:border-[#f4f4f5]/20 text-[#222222] dark:text-[#f4f4f5] shadow-xs group-hover:scale-105 transition-transform">
                       <MapPin className="w-4 h-4 stroke-[2]" />
                     </div>
@@ -456,13 +441,13 @@ export default async function Home() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[var(--border)]">
+                <div className="pt-1.5 border-t border-[var(--border)]">
                   <ContactForm />
                 </div>
               </div>
 
-              {/* Right: Map Embed Component (Hidden on mobile via `hidden lg:flex`, fully visible on desktop) */}
-              <div className="hidden lg:flex lg:col-span-5 relative rounded-2xl overflow-hidden border transition-all duration-300 group min-h-[300px] sm:min-h-[320px] border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 shadow-lg bg-[var(--bg-card)] flex-col justify-between">
+              {/* Right: Map Embed Component (Hidden on mobile via `hidden lg:flex`, 6 cols on desktop) */}
+              <div className="hidden lg:flex lg:col-span-6 lg:w-[95%] lg:ml-auto relative rounded-2xl overflow-hidden border transition-all duration-300 group min-h-[240px] sm:min-h-[260px] border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 shadow-lg bg-[var(--bg-card)] flex-col justify-between">
                 <MapEmbed location={safeContact.location} />
 
                 <div className="relative z-10 p-3 sm:p-4 pointer-events-none flex justify-between items-start">
@@ -492,56 +477,28 @@ export default async function Home() {
       </main>
 
       {/* ── Footer ───────────────────────────────────────────── */}
-      <footer className="border-t transition-colors duration-300 border-[var(--border)] bg-[var(--bg-card)] shadow-inner">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <footer className="border-t transition-colors duration-300 border-[var(--border)]/60 pb-20 sm:pb-24">
+        <div className="w-[90%] md:w-[91.2%] max-w-[1055px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:grid sm:grid-cols-3 items-center gap-3 sm:gap-4 text-center">
 
-          <div className="flex items-center justify-center sm:justify-start gap-3">
+          <div className="flex items-center justify-center sm:justify-start">
             <span className="font-extrabold text-sm tracking-wider text-[#222222] dark:text-[#f4f4f5]">
               EYOSIYAS<span className="text-[#222222] dark:text-[#f4f4f5]">.</span>
             </span>
-
-            <span className="hidden sm:block text-[var(--text-faint)]">|</span>
-            <span className="hidden sm:block text-[11px] font-mono text-[var(--text-muted)]">Full-Stack Dev · ASTU</span>
           </div>
 
-          <nav className="flex items-center justify-center gap-4 sm:gap-5 text-[11px] font-medium text-[var(--text-muted)]">
-            <a href="#about"   className="hover:text-[#222222] dark:hover:text-[#f4f4f5] transition">About</a>
-            <a href="#experience" className="hover:text-[#222222] dark:hover:text-[#f4f4f5] transition">Experience</a>
-            <a href="#projects" className="hover:text-[#222222] dark:hover:text-[#f4f4f5] transition">Projects</a>
-            <a href="#skills"   className="hover:text-[#222222] dark:hover:text-[#f4f4f5] transition">Skills</a>
-            {testimonials.length > 0 && (
-              <a href="#testimonials" className="hover:text-[#222222] dark:hover:text-[#f4f4f5] transition">Testimonials</a>
-            )}
-            <a href="#contact"  className="hover:text-[#222222] dark:hover:text-[#f4f4f5] transition">Contact</a>
-          </nav>
+          <span className="text-[11px] font-mono text-[var(--text-muted)] text-center">
+            Full-Stack Dev · ASTU
+          </span>
 
-          <div className="flex items-center justify-center sm:justify-end gap-3">
-            {safeProfile.github_url && (
-              <a href={safeProfile.github_url} target="_blank" aria-label="GitHub"
-                className="transition-all duration-200 hover:scale-110 text-[var(--text-muted)] hover:text-[var(--text)] dark:hover:text-[#f4f4f5]">
-                <FaGithub className="w-4 h-4" />
-              </a>
-            )}
-            {safeProfile.linkedin_url && (
-              <a href={safeProfile.linkedin_url} target="_blank" aria-label="LinkedIn"
-                className="transition-all duration-200 hover:scale-110 text-[var(--text-muted)] hover:text-[#0A66C2]">
-                <FaLinkedin className="w-4 h-4" />
-              </a>
-            )}
-            {safeProfile.telegram_url && (
-              <a href={safeProfile.telegram_url} target="_blank" aria-label="Telegram"
-                className="transition-all duration-200 hover:scale-110 text-[var(--text-muted)] hover:text-[#229ED9]">
-                <FaTelegram className="w-4 h-4" />
-              </a>
-            )}
-            {safeProfile.instagram_url && (
-              <a href={safeProfile.instagram_url} target="_blank" aria-label="Instagram"
-                className="transition-all duration-200 hover:scale-110 text-[var(--text-muted)] hover:text-[#E4405F]">
-                <FaInstagram className="w-4 h-4" />
-              </a>
-            )}
-            <span className="hidden sm:block text-[var(--text-faint)]">|</span>
-            <span className="text-[11px] text-[var(--text-muted)]">© 2026</span>
+          <div className="flex items-center justify-center sm:justify-end gap-3 text-[11px] text-[var(--text-muted)]">
+            <a
+              href="#about"
+              className="inline-flex items-center gap-1 font-medium hover:text-[#222222] dark:hover:text-[#f4f4f5] transition-colors"
+            >
+              Back to top <span aria-hidden="true">↑</span>
+            </a>
+            <span className="text-[var(--text-faint)]">|</span>
+            <span>© 2026</span>
           </div>
         </div>
       </footer>

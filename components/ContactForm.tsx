@@ -28,57 +28,62 @@ export default function ContactForm() {
     }
   };
 
+  const inputClass =
+    'w-full rounded-xl px-3.5 py-2 text-sm border transition-all duration-200 focus:outline-none focus:border-[#222222] focus:ring-2 focus:ring-[#222222]/20 dark:focus:border-[#f4f4f5] dark:focus:ring-2 dark:focus:ring-[#f4f4f5]/20 bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] shadow-sm';
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 text-left">
+    <form onSubmit={handleSubmit} className="space-y-2.5 text-left">
       {status.success && (
-        <div className="p-3 rounded-xl border text-xs flex items-center gap-2 bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-medium">
+        <div className="p-2.5 rounded-xl border text-xs flex items-center gap-2 bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-medium">
           <CheckCircle2 className="w-4 h-4 shrink-0" /> {status.success}
         </div>
       )}
       {status.error && (
-        <div className="p-3 rounded-xl border text-xs flex items-center gap-2 bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 font-medium">
+        <div className="p-2.5 rounded-xl border text-xs flex items-center gap-2 bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 font-medium">
           <AlertCircle className="w-4 h-4 shrink-0" /> {status.error}
         </div>
       )}
 
-      <div>
-        <label className="block text-xs font-semibold mb-1.5 text-[var(--text-muted)]">
-          Your Name
-        </label>
-        <input
-          type="text"
-          required
-          value={formData.name}
-          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          className="w-full rounded-xl px-4 py-3 text-sm border transition-all duration-200 focus:outline-none focus:border-[#222222] focus:ring-2 focus:ring-[#222222]/20 dark:focus:border-[#f4f4f5] dark:focus:ring-2 dark:focus:ring-[#f4f4f5]/20 bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] shadow-sm"
-          placeholder="Eyosiyas"
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label className="block text-xs font-semibold mb-1 text-[var(--text-muted)]">
+            Your Name
+          </label>
+          <input
+            type="text"
+            required
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            className={inputClass}
+            placeholder="Eyosiyas"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold mb-1 text-[var(--text-muted)]">
+            Your Email
+          </label>
+          <input
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className={inputClass}
+            placeholder="eyosiyas@example.com"
+          />
+        </div>
       </div>
 
       <div>
-        <label className="block text-xs font-semibold mb-1.5 text-[var(--text-muted)]">
-          Your Email
-        </label>
-        <input
-          type="email"
-          required
-          value={formData.email}
-          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-          className="w-full rounded-xl px-4 py-3 text-sm border transition-all duration-200 focus:outline-none focus:border-[#222222] focus:ring-2 focus:ring-[#222222]/20 dark:focus:border-[#f4f4f5] dark:focus:ring-2 dark:focus:ring-[#f4f4f5]/20 bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] shadow-sm"
-          placeholder="eyosiyas@example.com"
-        />
-      </div>
-
-      <div>
-        <label className="block text-xs font-semibold mb-1.5 text-[var(--text-muted)]">
+        <label className="block text-xs font-semibold mb-1 text-[var(--text-muted)]">
           Your Message
         </label>
         <textarea
           required
-          rows={4}
+          rows={2}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full rounded-xl px-4 py-3 text-sm border transition-all duration-200 focus:outline-none focus:border-[#222222] focus:ring-2 focus:ring-[#222222]/20 dark:focus:border-[#f4f4f5] dark:focus:ring-2 dark:focus:ring-[#f4f4f5]/20 resize-none bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] shadow-sm"
+          className={`${inputClass} resize-none`}
           placeholder="Let's build something great together..."
         />
       </div>
@@ -86,7 +91,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status.loading}
-        className="w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-50 bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white dark:hover:opacity-95 hover:shadow-lg shadow-md dark:shadow-black/20"
+        className="w-full py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-50 bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white dark:hover:opacity-95 hover:shadow-lg shadow-md dark:shadow-black/20"
       >
         {status.loading ? 'Sending...' : <><Send className="w-4 h-4" /> Send Message</>}
       </button>
