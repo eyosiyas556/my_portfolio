@@ -53,7 +53,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
   const displayDay = activeDay ?? data.defaultDay;
 
   return (
-    <section id="github-contributions" className="space-y-4">
+    <section id="github-contributions" className="scroll-mt-12 space-y-4">
       {/* Top Section Header */}
       <div className="flex items-baseline justify-between gap-4 px-0.5">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
@@ -103,7 +103,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
         </div>
 
         {/* 4-Column Live Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x divide-[var(--border)] pb-5 border-b border-[var(--border)]">
+        <div className={`grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x divide-[var(--border)] pb-5 border-b border-[var(--border)] transition-opacity duration-200 ${refreshing ? 'opacity-55 animate-pulse' : ''}`}>
           <div className="sm:pr-5">
             <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)]">
               {data.isFallback ? '—' : data.totalContributions.toLocaleString()}
@@ -137,7 +137,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
         </div>
 
         {/* Full-Year Monochrome Heatmap */}
-        <div className="space-y-3">
+        <div className={`space-y-3 transition-opacity duration-200 ${refreshing ? 'opacity-55 animate-pulse' : ''}`}>
           <div className="overflow-x-auto pb-1">
             <div className="min-w-[720px] flex gap-2 items-start">
               {/* Weekday Labels Column */}

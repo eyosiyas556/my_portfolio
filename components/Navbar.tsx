@@ -8,6 +8,7 @@ import {
   Briefcase,
   LayoutGrid,
   Layers,
+  GitBranch,
   MessageSquareQuote,
   Mail,
   Inbox,
@@ -30,7 +31,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     () =>
       isAdmin
         ? (['about', 'experience', 'projects', 'skills', 'testimonials', 'contact', 'messages'] as const)
-        : (['about', 'experience', 'projects', 'skills', 'testimonials', 'contact'] as const),
+        : (['about', 'experience', 'projects', 'skills', 'github-contributions', 'testimonials', 'contact'] as const),
     [isAdmin]
   );
 
@@ -84,6 +85,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',
+    'github-contributions': 'Contributions',
     testimonials: 'Testimonials',
     contact: 'Contact',
     messages: 'Messages',
@@ -94,6 +96,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     experience: <Briefcase className="w-[18px] h-[18px]" strokeWidth={1.85} />,
     projects: <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.85} />,
     skills: <Layers className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    'github-contributions': <GitBranch className="w-[18px] h-[18px]" strokeWidth={1.85} />,
     testimonials: <MessageSquareQuote className="w-[18px] h-[18px]" strokeWidth={1.85} />,
     contact: <Mail className="w-[18px] h-[18px]" strokeWidth={1.85} />,
     messages: <Inbox className="w-[18px] h-[18px]" strokeWidth={1.85} />,
