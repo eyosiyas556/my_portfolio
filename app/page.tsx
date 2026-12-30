@@ -75,10 +75,10 @@ export default async function Home() {
       <LiveReload />
 
       {/* Main Container */}
-      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
+      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-10 sm:pt-14 md:pt-3 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
 
         {/* ── Hero ────────────────────────────────────────────── */}
-        <section id="about" className="scroll-mt-28 py-2 sm:py-6 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-y-5 md:gap-x-8 md:gap-y-8 items-start">
+        <section id="about" className="scroll-mt-28 py-2 sm:py-6 md:pt-2 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-y-5 md:gap-x-8 md:gap-y-8 items-start">
 
           {/* Full-Width Heading (2nd on mobile under photo, 1st on desktop) */}
           <div className="order-2 md:order-1 md:col-span-2 w-full text-[var(--text)] text-left">
@@ -125,7 +125,7 @@ export default async function Home() {
                   href="#contact"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#1a1a1a] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white shadow-sm hover:scale-[1.02]"
                 >
-                  Let&apos;s Connect <span aria-hidden="true">↓</span>
+                  Let&apos;s Connect <span aria-hidden="true" className="md:hidden">↓</span><span aria-hidden="true" className="hidden md:inline">→</span>
                 </a>
               </div>
 
@@ -134,13 +134,13 @@ export default async function Home() {
                   {
                     url: safeProfile.github_url,
                     label: 'GitHub',
-                    icon: <FaGithub className="w-[26px] h-[26px] sm:w-4 sm:h-4 text-[#24292F] dark:text-white" />,
+                    icon: <FaGithub className="w-[30px] h-[30px] sm:w-5 sm:h-5 text-[#24292F] dark:text-white" />,
                   },
                   {
                     url: safeProfile.linkedin_url,
                     label: 'LinkedIn',
                     icon: (
-                      <svg viewBox="0 0 448 512" className="w-[26px] h-[26px] sm:w-4 sm:h-4" aria-hidden="true">
+                      <svg viewBox="0 0 448 512" className="w-[30px] h-[30px] sm:w-5 sm:h-5" aria-hidden="true">
                         <rect x="48" y="80" width="352" height="352" rx="16" fill="#ffffff" />
                         <path
                           fill="#0A66C2"
@@ -153,7 +153,7 @@ export default async function Home() {
                     url: safeProfile.telegram_url,
                     label: 'Telegram',
                     icon: (
-                      <svg viewBox="0 0 496 512" className="w-[26px] h-[26px] sm:w-4 sm:h-4" aria-hidden="true">
+                      <svg viewBox="0 0 496 512" className="w-[30px] h-[30px] sm:w-5 sm:h-5" aria-hidden="true">
                         <defs>
                           <linearGradient id="hero-tg-grad" x1="50%" y1="0%" x2="50%" y2="100%">
                             <stop offset="0%" stopColor="#2AABEE" />
@@ -172,7 +172,7 @@ export default async function Home() {
                     url: safeProfile.instagram_url,
                     label: 'Instagram',
                     icon: (
-                      <svg viewBox="0 0 448 512" className="w-[26px] h-[26px] sm:w-4 sm:h-4" aria-hidden="true">
+                      <svg viewBox="0 0 448 512" className="w-[30px] h-[30px] sm:w-5 sm:h-5" aria-hidden="true">
                         <defs>
                           <radialGradient id="hero-ig-grad-a" cx="30%" cy="107%" r="150%">
                             <stop offset="0%" stopColor="#FDF497" />
@@ -207,7 +207,7 @@ export default async function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={item.label}
-                        className="w-full h-[52px] sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-105 sm:group-hover/social:scale-110 bg-[var(--bg-card)] border-[var(--border)] group-hover/social:border-[#222222]/50 dark:group-hover/social:border-[#f4f4f5]/50 shadow-xs group-hover/social:shadow-md"
+                        className="w-full h-[56px] sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-105 sm:group-hover/social:scale-110 bg-[var(--bg-card)] border-[var(--border)] group-hover/social:border-[#222222]/50 dark:group-hover/social:border-[#f4f4f5]/50 shadow-xs group-hover/social:shadow-md"
                       >
                         <span className="transition-transform duration-300 group-hover/social:rotate-6">
                           {item.icon}
@@ -229,10 +229,8 @@ export default async function Home() {
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
               <div>
-                <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
-                  <span className="inline-block origin-left scale-y-110">
-                    Experience & Education
-                  </span>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
+                  Experience <span className="font-normal text-[var(--text-muted)]">&amp; Education</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)]">Academic milestones, internships &amp; engineering journey</p>
               </div>
@@ -273,10 +271,8 @@ export default async function Home() {
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
               </div>
               <div>
-                <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
-                  <span className="inline-block origin-left scale-y-110">
-                    Things I&rsquo;ve Built
-                  </span>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
+                  Things <span className="font-normal text-[var(--text-muted)]">I&rsquo;ve Built</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)]">High-performance enterprise systems &amp; web applications</p>
               </div>
@@ -307,7 +303,9 @@ export default async function Home() {
                   <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                 </div>
                 <div>
-                  <h2 className="text-lg sm:text-2xl font-bold tracking-tight">Recommendations & Testimonials</h2>
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
+                    Recommendations <span className="font-normal text-[var(--text-muted)]">&amp; Testimonials</span>
+                  </h2>
                   <p className="text-xs sm:text-sm text-[var(--text-muted)]">Endorsements from professors and mentors</p>
                 </div>
               </div>
@@ -336,7 +334,9 @@ export default async function Home() {
                   <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 </div>
                 <div>
-                  <h2 className="text-lg sm:text-2xl font-bold tracking-tight">Get In Touch</h2>
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
+                    Get In <span className="font-normal text-[var(--text-muted)]">Touch</span>
+                  </h2>
                   <p className="text-xs sm:text-sm text-[var(--text-muted)]">Let&apos;s build something exceptional together</p>
                 </div>
               </div>

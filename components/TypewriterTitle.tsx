@@ -59,7 +59,7 @@ export default function TypewriterTitle({ fullName, title }: TypewriterProps) {
       </h1>
 
       {/* Line 2: Title */}
-      <p className={`text-lg sm:text-3xl lg:text-[34px] font-medium tracking-tight leading-snug text-[var(--text-muted)] ${attractiveShadow}`}>
+      <p className={`text-[13px] sm:text-[21px] lg:text-[24px] font-medium tracking-tight leading-snug text-[var(--text-muted)] ${attractiveShadow}`}>
         <span>{text2}</span>
         {step === 2 && <span className="animate-pulse text-[var(--text-muted)] font-medium ml-1">|</span>}
       </p>
