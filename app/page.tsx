@@ -75,7 +75,7 @@ export default async function Home() {
       <LiveReload />
 
       {/* Main Container */}
-      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-10 sm:pt-14 pb-20 sm:pb-24 space-y-10 sm:space-y-16">
+      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-10 sm:pt-14 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
 
         {/* ── Hero ────────────────────────────────────────────── */}
         <section id="about" className="scroll-mt-28 py-2 sm:py-6 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-y-5 md:gap-x-8 md:gap-y-8 items-start">
