@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import type { ContributionDay, GitHubContributionsData } from '@/lib/github';
@@ -27,6 +27,19 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
   const [data, setData] = useState<GitHubContributionsData>(initialData);
   const [activeDay, setActiveDay] = useState<ContributionDay | null>(initialData.defaultDay);
   const [refreshing, setRefreshing] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Start horizontally scrolled to the most recent month on smaller screens
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const rafId = requestAnimationFrame(() => {
+      if (el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = el.scrollWidth;
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [data.weeks]);
 
   const handleRefresh = async () => {
     if (refreshing) return;
@@ -143,7 +156,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
 
         {/* Full-Year Monochrome Heatmap */}
         <div className={`space-y-3 transition-opacity duration-200 ${refreshing ? 'opacity-55 animate-pulse' : ''}`}>
-          <div className="overflow-x-auto pb-1">
+          <div ref={scrollRef} className="overflow-x-auto pb-1">
             <div className="min-w-[720px] flex gap-2 items-start">
               {/* Weekday Labels Column */}
               <div className="pt-5 flex flex-col gap-[3px] text-[10px] text-[var(--text-faint)] select-none shrink-0 w-7">
