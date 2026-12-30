@@ -45,7 +45,7 @@ export default function ExpandableBio({ bio }: ExpandableBioProps) {
       </p>
 
       {(isOverflowing || expanded) && (
-        <div className="flex justify-center md:justify-start mt-1">
+        <div className="flex justify-start mt-1">
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}

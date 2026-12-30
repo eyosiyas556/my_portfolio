@@ -5,7 +5,7 @@ export default function Loading() {
       {/* Floating bottom dock placeholder */}
       <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 h-13 sm:h-14 w-[310px] sm:w-[370px] rounded-2xl bg-[var(--bg-card)]/85 border border-[var(--border)] backdrop-blur-md animate-pulse" />
 
-      <main className="w-[90%] md:w-[91.2%] max-w-[1055px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 sm:pb-24 space-y-10 sm:space-y-16">
+      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-10 sm:pt-14 pb-20 sm:pb-24 space-y-10 sm:space-y-16">
 
         {/* ── Hero skeleton ─────────────────────────────── */}
         <section className="py-2 sm:py-6 flex flex-col space-y-8 sm:space-y-10">

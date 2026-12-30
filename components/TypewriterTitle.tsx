@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Inter } from 'next/font/google';
+import { Manrope } from 'next/font/google';
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
 });
 
@@ -51,17 +51,17 @@ export default function TypewriterTitle({ fullName, title }: TypewriterProps) {
   const attractiveShadow = "dark:[filter:drop-shadow(0px_2px_4px_rgba(0,0,0,0.8))]";
 
   return (
-    <div className={`${inter.className} w-full flex flex-col justify-start space-y-2 h-auto md:min-h-[124px] select-none`}>
+    <div className={`${manrope.className} w-full flex flex-col justify-start space-y-2 h-auto md:min-h-[124px] select-none`}>
       {/* Line 1: Name */}
-      <h1 className={`text-4xl sm:text-6xl lg:text-[72px] font-bold tracking-tight leading-[1.06] text-[#111111] dark:text-[#f4f4f5] ${attractiveShadow}`}>
+      <h1 className={`text-[clamp(28px,8.6vw,44px)] sm:text-6xl lg:text-[72px] whitespace-nowrap font-[630] md:font-bold tracking-tight leading-[1.08] text-[#111111] dark:text-[#f4f4f5] ${attractiveShadow}`}>
         <span>{text1}</span>
-        {step === 1 && <span className="animate-pulse text-[#111111] dark:text-[#f4f4f5] font-bold ml-1">|</span>}
+        {step === 1 && <span className="animate-pulse text-[#111111] dark:text-[#f4f4f5] font-[630] md:font-bold ml-1">|</span>}
       </h1>
 
       {/* Line 2: Title */}
-      <p className={`text-2xl sm:text-3xl lg:text-[34px] font-medium tracking-tight leading-snug text-[#111111] dark:text-[#f4f4f5] ${attractiveShadow}`}>
+      <p className={`text-lg sm:text-3xl lg:text-[34px] font-medium tracking-tight leading-snug text-[var(--text-muted)] ${attractiveShadow}`}>
         <span>{text2}</span>
-        {step === 2 && <span className="animate-pulse text-[#111111] dark:text-[#f4f4f5] font-medium ml-1">|</span>}
+        {step === 2 && <span className="animate-pulse text-[var(--text-muted)] font-medium ml-1">|</span>}
       </p>
     </div>
   );

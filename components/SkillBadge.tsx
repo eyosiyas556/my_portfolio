@@ -704,16 +704,16 @@ export function SkillCard({ name, proficiency, className = '', interactive = tru
   return (
     <div
       title={proficiency ? `${badge.displayName} • ${proficiency}% proficiency` : badge.displayName}
-      className={`group relative w-[58px] h-[58px] sm:w-[62px] sm:h-[62px] md:w-[66px] md:h-[66px] rounded-xl bg-[var(--bg)] border border-[var(--border)] ${
+      className={`group relative shrink-0 w-[50px] h-[50px] sm:w-[52px] sm:h-[52px] md:w-[56px] md:h-[56px] rounded-xl bg-[var(--bg)] border border-[var(--border)] ${
         interactive
           ? 'hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 hover:-translate-y-0.5 hover:shadow-md cursor-default'
           : ''
-      } transition-all duration-200 flex flex-col items-center justify-center p-1 sm:p-1.5 select-none ${className}`}
+      } transition-all duration-200 flex flex-col items-center justify-center p-1 select-none ${className}`}
     >
-      <div className={`flex items-center justify-center transition-transform duration-200 ${interactive ? 'group-hover:scale-105' : ''}`}>
+      <div className={`flex items-center justify-center scale-[0.84] transition-transform duration-200 ${interactive ? 'group-hover:scale-[0.9]' : ''}`}>
         {badge.icon}
       </div>
-      <span className={`text-[9.5px] sm:text-[10px] md:text-[10.5px] font-semibold text-[var(--text)] tracking-tight text-center truncate w-full mt-1 transition-colors ${
+      <span className={`text-[8.5px] sm:text-[9px] md:text-[9.5px] font-semibold text-[var(--text)] tracking-tight text-center truncate w-full -mt-0.5 transition-colors ${
         interactive ? 'group-hover:text-[#222222] dark:group-hover:text-[#f4f4f5]' : ''
       }`}>
         {badge.displayName}

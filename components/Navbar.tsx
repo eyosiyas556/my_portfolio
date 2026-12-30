@@ -74,8 +74,8 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     const base = 'transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]';
     if (hoveredIndex === null) return `${base} translate-y-0 scale-100 mx-0`;
     const distance = Math.abs(hoveredIndex - index);
-    if (distance === 0) return `${base} -translate-y-2.5 scale-125 mx-1 sm:mx-1.5 z-20`;
-    if (distance === 1) return `${base} -translate-y-1 scale-110 mx-0.5 z-10`;
+    if (distance === 0) return `${base} -translate-y-2 sm:-translate-y-2.5 scale-115 sm:scale-125 mx-0.5 sm:mx-1.5 z-20`;
+    if (distance === 1) return `${base} -translate-y-0.5 sm:-translate-y-1 scale-105 sm:scale-110 mx-0 sm:mx-0.5 z-10`;
     if (distance === 2) return `${base} -translate-y-0.5 scale-[1.03] mx-0`;
     return `${base} translate-y-0 scale-100 mx-0`;
   };
@@ -92,14 +92,14 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
   };
 
   const icons: Record<string, React.ReactNode> = {
-    about: <User className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    experience: <Briefcase className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    projects: <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    skills: <Layers className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    'github-contributions': <GitBranch className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    testimonials: <MessageSquareQuote className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    contact: <Mail className="w-[18px] h-[18px]" strokeWidth={1.85} />,
-    messages: <Inbox className="w-[18px] h-[18px]" strokeWidth={1.85} />,
+    about: <User className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    experience: <Briefcase className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    projects: <LayoutGrid className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    skills: <Layers className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    'github-contributions': <GitBranch className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    testimonials: <MessageSquareQuote className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    contact: <Mail className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
+    messages: <Inbox className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />,
   };
 
   const tooltipClass =
@@ -115,8 +115,8 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     >
       <div
         onMouseLeave={() => setHoveredIndex(null)}
-        className={`flex items-center py-1.5 sm:py-2 rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out overflow-visible bg-white/85 border-[#e2e2e2] hover:border-[#d0d0d0] shadow-[0_10px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#242726]/85 dark:border-[#3d4240] dark:hover:border-[#4b514e] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] ${
-          hoveredIndex !== null ? 'gap-1 sm:gap-1.5 px-3 sm:px-4' : 'gap-0.5 sm:gap-1 px-2 sm:px-3'
+        className={`flex items-center py-1.5 sm:py-2 rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out overflow-visible bg-[#F7F7F7]/85 border-[#e2e2e2] hover:border-[#d0d0d0] shadow-[0_10px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#2a2629]/85 dark:border-[#3d4240] dark:hover:border-[#4b514e] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] ${
+          hoveredIndex !== null ? 'gap-0.5 sm:gap-1.5 px-2 sm:px-4' : 'gap-0 sm:gap-1 px-1.5 sm:px-3'
         }`}
       >
         {/* Left: Profile Avatar / Brand */}
@@ -132,9 +132,9 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
               <Link
                 href="/"
                 aria-label="Back to portfolio"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center active:scale-95 transition-transform duration-150"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center active:scale-95 transition-transform duration-150"
               >
-                <span className="w-8 h-9 sm:w-9 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-xs bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-xs">
+                <span className="w-7 h-8 sm:w-9 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-xs bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-xs">
                   E.
                 </span>
               </Link>
@@ -143,16 +143,16 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
                 href="#about"
                 onClick={(e) => handleLinkClick(e, 'about')}
                 aria-label="Back to top"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center active:scale-95 transition-transform duration-150"
+                className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center active:scale-95 transition-transform duration-150"
               >
                 {profileImageUrl ? (
                   <img
                     src={profileImageUrl}
                     alt="Eyosiyas"
-                    className="w-8 h-9 sm:w-9 sm:h-10 rounded-xl object-cover object-top border border-[var(--border)] shadow-xs"
+                    className="w-7 h-8 sm:w-9 sm:h-10 rounded-xl object-cover object-top border border-[var(--border)] shadow-xs"
                   />
                 ) : (
-                  <span className="w-8 h-9 sm:w-9 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-xs bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-xs">
+                  <span className="w-7 h-8 sm:w-9 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-xs bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-xs">
                     E.
                   </span>
                 )}
@@ -161,12 +161,12 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
           </div>
         </div>
 
-        <span aria-hidden="true" className="w-px h-6 mx-1 sm:mx-1.5 shrink-0 bg-[var(--border)]" />
+        <span aria-hidden="true" className="w-px h-5 sm:h-6 mx-1 sm:mx-1.5 shrink-0 bg-[var(--border)]" />
 
         {/* Middle: Section Navigation Icons */}
         <div
           className={`flex items-center shrink-0 transition-all duration-300 ease-out ${
-            hoveredIndex !== null ? 'gap-1 sm:gap-1.5' : 'gap-0.5 sm:gap-1'
+            hoveredIndex !== null ? 'gap-0.5 sm:gap-1.5' : 'gap-0 sm:gap-1'
           }`}
         >
           {sections.map((s, idx) => {
@@ -176,7 +176,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
               <div
                 key={s}
                 onMouseEnter={() => setHoveredIndex(itemIndex)}
-                className="relative group/dock shrink-0"
+                className={`relative group/dock shrink-0 ${!isAdmin && s === 'testimonials' ? 'hidden sm:block' : ''}`}
               >
                 <span aria-hidden="true" className={tooltipClass}>
                   {labels[s]}
@@ -187,7 +187,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
                     onClick={(e) => handleLinkClick(e, s)}
                     aria-label={labels[s]}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 ${
+                    className={`relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 ${
                       isActive
                         ? 'bg-[#222222]/[0.04] text-[#111111] dark:bg-[#f4f4f5]/[0.07] dark:text-[#f4f4f5]'
                         : 'text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]'
@@ -197,7 +197,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-1.5 w-1 h-1 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"
+                        className="absolute bottom-1 sm:bottom-1.5 w-1 h-1 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"
                       />
                     )}
                   </a>
@@ -207,10 +207,10 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
           })}
         </div>
 
-        <span aria-hidden="true" className="w-px h-6 mx-1 sm:mx-1.5 shrink-0 bg-[var(--border)]" />
+        <span aria-hidden="true" className="w-px h-5 sm:h-6 mx-1 sm:mx-1.5 shrink-0 bg-[var(--border)]" />
 
         {/* Right: Theme Toggle & Admin View Site */}
-        <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
+        <div className="flex items-center gap-0 sm:gap-1 shrink-0">
           <div
             onMouseEnter={() => setHoveredIndex(themeIndex)}
             className="relative group/dock shrink-0"
@@ -235,9 +235,9 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
                 <Link
                   href="/"
                   aria-label="View Public Portfolio"
-                  className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]"
                 >
-                  <ArrowLeft className="w-[18px] h-[18px]" strokeWidth={1.85} />
+                  <ArrowLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />
                 </Link>
               </div>
             </div>

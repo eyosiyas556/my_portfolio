@@ -22,7 +22,7 @@ html {
 /* ── Light mode (60-30-10 rule: 60% #ededed, 30% #ffffff, 10% #222222) ─ */
 html.light {
   --bg:          #ededed;   /* 60% Dominant canvas */
-  --bg-card:     #ffffff;   /* 30% Secondary pure white card */
+  --bg-card:     #f7f7f7;   /* 30% Secondary soft white card */
   --bg-card2:    #f5f5f5;   /* subtle card surface */
   --border:      #dcdcdc;   /* crisp subtle card border */
   --text:        #111111;   /* deep clear readable text */
@@ -74,4 +74,20 @@ body {
 }
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+@keyframes tech-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-tech-marquee {
+  animation: tech-marquee var(--marquee-duration, 18s) linear infinite;
+}
+.group\/marquee:hover .animate-tech-marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-tech-marquee {
+    animation: none;
+  }
 }

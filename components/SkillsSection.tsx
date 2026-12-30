@@ -80,8 +80,8 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
     return (
       <section id="skills" className="scroll-mt-28">
         <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-all duration-300 bg-[var(--bg-card)] border border-[var(--border)] shadow-lg text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)]">
-            My Skills
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+            What I Work With
           </h2>
           <p className="mt-2 text-xs sm:text-[13px] text-[var(--text-muted)]">
             Technical skills will appear here shortly. Add them via the Admin Panel.
@@ -178,51 +178,75 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
       {/* Outer Card Container - Compact & balanced */}
       <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-300 bg-[var(--bg-card)] border border-[var(--border)] shadow-lg">
         
-        {/* Header: Title & Subtitle */}
+        {/* Header: Title */}
         <div className="text-center max-w-xl mx-auto mb-5 sm:mb-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)]">
-            My Skills
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+            What I Work With
           </h2>
-          <p className="mt-1 text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
-            I work with modern technologies to build fast, responsive and scalable web applications.
-          </p>
         </div>
 
         {/* Rows by Category (100% Dynamic from Database) */}
         <div className="space-y-3 sm:space-y-3.5">
-          {categoryList.map((category, index) => (
+          {categoryList.map((category, index) => {
+            const repeatCount = Math.max(1, Math.ceil(12 / category.items.length));
+            const halfItems = Array.from({ length: repeatCount }, () => category.items).flat();
+
+            return (
             <div
               key={category.key}
               className={`flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-5 ${
                 index < categoryList.length - 1 ? 'pb-3 sm:pb-3.5 border-b border-[var(--border)]/35' : ''
               }`}
             >
-              {/* Left Column: Vertical Bar + Title & Subtitle */}
+              {/* Left Column: Vertical Bar + Title */}
               <div className="flex items-center gap-2.5 w-full md:w-52 lg:w-56 shrink-0">
-                <span className="w-1 h-7 sm:h-8 rounded-full bg-[#222222] dark:bg-[#f4f4f5] shrink-0" />
-                <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-[var(--text)] tracking-tight">
-                    {category.title}
-                  </h3>
-                  <p className="text-[10px] sm:text-[11px] text-[var(--text-muted)] font-normal leading-tight">
-                    {category.subtitle}
-                  </p>
-                </div>
+                <span className="w-1 h-4 sm:h-5 rounded-full bg-[#222222] dark:bg-[#f4f4f5] shrink-0" />
+                <h3 className="text-xs sm:text-sm font-bold text-[var(--text)] tracking-tight">
+                  {category.title}
+                </h3>
               </div>
 
-              {/* Right Column: Grid / Flex of Skill Cards */}
-              <div className="flex-1 flex flex-wrap gap-2 sm:gap-2.5 items-center">
-                {category.items.map((skill) => (
-                  <SkillCard
-                    key={skill.id ?? skill.name}
-                    name={skill.name}
-                    proficiency={skill.proficiency_level}
-                    interactive={true}
-                  />
-                ))}
+              {/* Right Column: Single-line Horizontally Scrolling Skill Cards */}
+              <div
+                className="group/marquee flex-1 min-w-0 overflow-hidden py-1"
+                style={{
+                  maskImage:
+                    'linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent)',
+                  WebkitMaskImage:
+                    'linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent)',
+                }}
+              >
+                <div
+                  className="flex w-max animate-tech-marquee"
+                  style={{
+                    ['--marquee-duration' as string]: `${Math.max(18, halfItems.length * 2.8)}s`,
+                  }}
+                >
+                  <div className="flex shrink-0 items-center gap-2 pr-2">
+                    {halfItems.map((skill, i) => (
+                      <SkillCard
+                        key={`a-${i}-${skill.id ?? skill.name}`}
+                        name={skill.name}
+                        proficiency={skill.proficiency_level}
+                        interactive={true}
+                      />
+                    ))}
+                  </div>
+                  <div aria-hidden="true" className="flex shrink-0 items-center gap-2 pr-2">
+                    {halfItems.map((skill, i) => (
+                      <SkillCard
+                        key={`b-${i}-${skill.id ?? skill.name}`}
+                        name={skill.name}
+                        proficiency={skill.proficiency_level}
+                        interactive={true}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

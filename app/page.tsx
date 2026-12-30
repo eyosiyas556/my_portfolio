@@ -1,8 +1,14 @@
 import { connection } from 'next/server';
+import { Manrope } from 'next/font/google';
 import { prisma } from '@/lib/prisma';
+
+const manrope = Manrope({ subsets: ['latin'] });
 import ContactForm from '@/components/ContactForm';
 import TypewriterTitle from '@/components/TypewriterTitle';
 import ExpandableBio from '@/components/ExpandableBio';
+import ExperienceItem from '@/components/ExperienceItem';
+import ProjectsSection from '@/components/ProjectsSection';
+import TestimonialItem from '@/components/TestimonialItem';
 import Navbar from '@/components/Navbar';
 import MapEmbed from '@/components/MapEmbed';
 import CopyEmail from '@/components/CopyEmail';
@@ -11,7 +17,7 @@ import LiveReload from '@/components/LiveReload';
 import SkillsSection from '@/components/SkillsSection';
 import GitHubContributions from '@/components/GitHubContributions';
 import { fetchGitHubContributions } from '@/lib/github';
-import { FaGithub, FaLinkedin, FaTelegram, FaInstagram } from 'react-icons/fa';
+import { FaGithub } from 'react-icons/fa';
 import { Mail, MapPin, Briefcase } from 'lucide-react';
 
 async function safeQuery<T>(queryFn: () => Promise<T>, fallback: T, retries = 2): Promise<T> {
@@ -69,140 +75,184 @@ export default async function Home() {
       <LiveReload />
 
       {/* Main Container */}
-      <main className="w-[90%] md:w-[91.2%] max-w-[1055px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-20 sm:pb-24 space-y-10 sm:space-y-16">
+      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-10 sm:pt-14 pb-20 sm:pb-24 space-y-10 sm:space-y-16">
 
         {/* ── Hero ────────────────────────────────────────────── */}
-        <section id="about" className="scroll-mt-28 py-2 sm:py-6 flex flex-col space-y-8 sm:space-y-10">
+        <section id="about" className="scroll-mt-28 py-2 sm:py-6 grid grid-cols-1 md:grid-cols-[auto_1fr] gap-y-5 md:gap-x-8 md:gap-y-8 items-start">
 
-          {/* Top Full-Width Heading */}
-          <div className="w-full text-[var(--text)] text-center md:text-left">
+          {/* Full-Width Heading (2nd on mobile under photo, 1st on desktop) */}
+          <div className="order-2 md:order-1 md:col-span-2 w-full text-[var(--text)] text-left">
             <TypewriterTitle
               fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
               title={safeProfile.title || 'Full-Stack Developer'}
             />
           </div>
 
-          {/* Hero Content on Normal Page Background */}
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
-
-            {/* Left: Profile Picture */}
-            {safeProfile.profile_image_url && (
-              <div className="shrink-0 flex items-center justify-center">
-                <div className="relative w-48 h-52 sm:w-56 sm:h-60 md:w-[228px] md:h-[244px] rounded-none overflow-hidden border border-[var(--border)] shadow-md group bg-[var(--bg-card)]">
-                  <img
-                    src={safeProfile.profile_image_url}
-                    alt={safeProfile.full_name || 'Eyosiyas'}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700 ease-out"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Right: Pill, Bio, CTA Buttons & Social Icons */}
-            <div className="flex-1 flex flex-col justify-between md:min-h-[244px] space-y-5 text-center md:text-left">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] shadow-xs">
-                  <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
-                  <span>ASTU • {safeContact.location} • Software Engineering</span>
-                </div>
-
-                <ExpandableBio bio={safeProfile.bio} />
-              </div>
-
-              {/* Bottom Row: Action Buttons + Social Icons */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[var(--bg-card)]/60 text-[var(--text)] border border-[#222222]/30 dark:border-[#f4f4f5]/30 hover:border-[#222222] dark:hover:border-[#f4f4f5] hover:bg-[var(--bg-card)]"
-                  >
-                    View Projects <span aria-hidden="true">→</span>
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#1a1a1a] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white shadow-sm hover:scale-[1.02]"
-                  >
-                    Let&apos;s Connect <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  {[
-                    { url: safeProfile.github_url, label: 'GitHub', hover: 'hover:text-[#222222] dark:hover:text-[#f4f4f5]', icon: <FaGithub className="w-4 h-4" /> },
-                    { url: safeProfile.linkedin_url, label: 'LinkedIn', hover: 'hover:text-[#0A66C2]', icon: <FaLinkedin className="w-4 h-4" /> },
-                    { url: safeProfile.telegram_url, label: 'Telegram', hover: 'hover:text-[#229ED9]', icon: <FaTelegram className="w-4 h-4" /> },
-                    { url: safeProfile.instagram_url, label: 'Instagram', hover: 'hover:text-[#E4405F]', icon: <FaInstagram className="w-4 h-4" /> },
-                  ]
-                    .filter((item) => Boolean(item.url))
-                    .map((item) => (
-                      <div key={item.label} className="relative group/social">
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-md bg-[#1a1a1a] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] opacity-0 translate-y-1 group-hover/social:opacity-100 group-hover/social:translate-y-0 group-focus-within/social:opacity-100 group-focus-within/social:translate-y-0 transition-all duration-200 z-20"
-                        >
-                          {item.label}
-                        </span>
-                        <a
-                          href={item.url!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={item.label}
-                          className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-110 bg-[var(--bg-card)] border-[var(--border)] group-hover/social:border-[#222222]/50 dark:group-hover/social:border-[#f4f4f5]/50 text-[var(--text)] ${item.hover} shadow-xs group-hover/social:shadow-md`}
-                        >
-                          <span className="transition-transform duration-300 group-hover/social:rotate-6">
-                            {item.icon}
-                          </span>
-                        </a>
-                      </div>
-                    ))}
-                </div>
+          {/* Left: Profile Picture (1st on mobile left-aligned, 2nd on desktop) */}
+          {safeProfile.profile_image_url && (
+            <div className="order-1 md:order-2 shrink-0 justify-self-start flex items-center justify-start">
+              <div className="relative w-44 h-48 sm:w-52 sm:h-56 md:w-[228px] md:h-[244px] rounded-none overflow-hidden border border-[var(--border)] shadow-md group bg-[var(--bg-card)]">
+                <img
+                  src={safeProfile.profile_image_url}
+                  alt={safeProfile.full_name || 'Eyosiyas'}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700 ease-out"
+                />
               </div>
             </div>
+          )}
 
+          {/* Right: Pill, Bio, CTA Buttons & Social Icons (3rd on both mobile and desktop) */}
+          <div className="order-3 md:order-3 flex-1 flex flex-col justify-between md:min-h-[244px] space-y-5 text-left">
+            <div className="space-y-4">
+              <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] shadow-xs">
+                <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                <span>ASTU • {safeContact.location} • Software Engineering</span>
+              </div>
+
+              <ExpandableBio bio={safeProfile.bio} />
+            </div>
+
+            {/* Bottom Row: Action Buttons + Social Icons */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-start gap-3">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[var(--bg-card)]/60 text-[var(--text)] border border-[#222222]/30 dark:border-[#f4f4f5]/30 hover:border-[#222222] dark:hover:border-[#f4f4f5] hover:bg-[var(--bg-card)]"
+                >
+                  View Projects <span aria-hidden="true">↓</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#1a1a1a] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white shadow-sm hover:scale-[1.02]"
+                >
+                  Let&apos;s Connect <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+
+              <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-3 sm:gap-2.5">
+                {[
+                  {
+                    url: safeProfile.github_url,
+                    label: 'GitHub',
+                    icon: <FaGithub className="w-[26px] h-[26px] sm:w-4 sm:h-4 text-[#24292F] dark:text-white" />,
+                  },
+                  {
+                    url: safeProfile.linkedin_url,
+                    label: 'LinkedIn',
+                    icon: (
+                      <svg viewBox="0 0 448 512" className="w-[26px] h-[26px] sm:w-4 sm:h-4" aria-hidden="true">
+                        <rect x="48" y="80" width="352" height="352" rx="16" fill="#ffffff" />
+                        <path
+                          fill="#0A66C2"
+                          d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"
+                        />
+                      </svg>
+                    ),
+                  },
+                  {
+                    url: safeProfile.telegram_url,
+                    label: 'Telegram',
+                    icon: (
+                      <svg viewBox="0 0 496 512" className="w-[26px] h-[26px] sm:w-4 sm:h-4" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="hero-tg-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+                            <stop offset="0%" stopColor="#2AABEE" />
+                            <stop offset="100%" stopColor="#229ED9" />
+                          </linearGradient>
+                        </defs>
+                        <circle cx="248" cy="256" r="215" fill="#ffffff" />
+                        <path
+                          fill="url(#hero-tg-grad)"
+                          d="M248 8C111 8 0 119 0 256s111 248 248 248 248-111 248-248S385 8 248 8zm121.8 169.9l-40.7 191.8c-3 13.6-11.1 16.9-22.4 10.5l-62-45.7-29.9 28.8c-3.3 3.3-6.1 6.1-12.5 6.1l4.4-63.1 114.9-103.8c5-4.4-1.1-6.9-7.7-2.5l-142 89.4-61.2-19.1c-13.3-4.2-13.6-13.3 2.8-19.7l239.1-92.2c11.1-4 20.8 2.7 17.2 19.5z"
+                        />
+                      </svg>
+                    ),
+                  },
+                  {
+                    url: safeProfile.instagram_url,
+                    label: 'Instagram',
+                    icon: (
+                      <svg viewBox="0 0 448 512" className="w-[26px] h-[26px] sm:w-4 sm:h-4" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="hero-ig-grad-a" cx="30%" cy="107%" r="150%">
+                            <stop offset="0%" stopColor="#FDF497" />
+                            <stop offset="5%" stopColor="#FDF497" />
+                            <stop offset="45%" stopColor="#FD5949" />
+                            <stop offset="60%" stopColor="#D6249F" />
+                            <stop offset="90%" stopColor="#285AEB" />
+                          </radialGradient>
+                        </defs>
+                        <rect x="0" y="32" width="448" height="448" rx="108" fill="url(#hero-ig-grad-a)" />
+                        <g transform="translate(224 256) scale(0.76) translate(-224 -256)">
+                          <path
+                            fill="#ffffff"
+                            d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                          />
+                        </g>
+                      </svg>
+                    ),
+                  },
+                ]
+                  .filter((item) => Boolean(item.url))
+                  .map((item) => (
+                    <div key={item.label} className="relative group/social flex-1 sm:flex-none">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-md bg-[#1a1a1a] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] opacity-0 translate-y-1 group-hover/social:opacity-100 group-hover/social:translate-y-0 group-focus-within/social:opacity-100 group-focus-within/social:translate-y-0 transition-all duration-200 z-20"
+                      >
+                        {item.label}
+                      </span>
+                      <a
+                        href={item.url!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        className="w-full h-[52px] sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-105 sm:group-hover/social:scale-110 bg-[var(--bg-card)] border-[var(--border)] group-hover/social:border-[#222222]/50 dark:group-hover/social:border-[#f4f4f5]/50 shadow-xs group-hover/social:shadow-md"
+                      >
+                        <span className="transition-transform duration-300 group-hover/social:rotate-6">
+                          {item.icon}
+                        </span>
+                      </a>
+                    </div>
+                  ))}
+              </div>
+            </div>
           </div>
+
         </section>
 
         {/* ── Experience & Timeline ───────────────────────────── */}
         <RevealOnScroll>
           <section id="experience" className="scroll-mt-28 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-[#ffffff] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+              <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
               <div>
-                <h2 className="text-lg sm:text-2xl font-bold tracking-tight">Experience & Education</h2>
+                <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
+                  <span className="inline-block origin-left scale-y-110">
+                    Experience & Education
+                  </span>
+                </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)]">Academic milestones, internships &amp; engineering journey</p>
               </div>
             </div>
 
             {experiences.length > 0 ? (
               <div className="relative border-l-2 border-[#222222]/30 dark:border-[#f4f4f5]/30 ml-4 sm:ml-6 space-y-8 py-2">
-                {experiences.map((exp: any) => (
-                  <div key={exp.id} className="relative pl-6 sm:pl-8 group">
-                    {/* Timeline Node Dot */}
-                    <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 border-[#222222] dark:border-[#f4f4f5] bg-[var(--bg)] group-hover:scale-125 transition duration-300 shadow-md"></div>
-                    
-                    <div className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-card)]/80 border border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 shadow-md transition-all duration-300">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 className="text-base sm:text-lg font-bold text-[var(--text)]">
-                          {exp.role} <span className="text-[#222222] dark:text-[#f4f4f5] font-medium">@ {exp.company}</span>
-                        </h3>
-                        <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] font-semibold">
-                          {exp.period}
-                        </span>
-                      </div>
-                      <span className="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text-muted)] mb-3">
-                        {exp.type}
-                      </span>
-                      <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-                        {exp.description}
-                      </p>
-                    </div>
-                  </div>
+                {experiences.map((exp) => (
+                  <ExperienceItem
+                    key={exp.id}
+                    role={exp.role}
+                    company={exp.company}
+                    period={exp.period}
+                    type={exp.type}
+                    description={exp.description}
+                  />
                 ))}
               </div>
             ) : (
-              <div className="flex items-center gap-4 p-6 rounded-2xl border border-dashed border-[#222222]/20 bg-[#ffffff] dark:border-[#3d4240] dark:bg-[#292c2b] text-[var(--text-muted)]">
+              <div className="flex items-center gap-4 p-6 rounded-2xl border border-dashed border-[#222222]/20 bg-[#F7F7F7] dark:border-[#3d4240] dark:bg-[#292c2b] text-[var(--text-muted)]">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#222222]/5 dark:bg-[#f4f4f5]/10 border border-[#222222]/10 dark:border-[#f4f4f5]/20 text-[#222222] dark:text-[#f4f4f5]">
                   <Briefcase className="w-5 h-5" />
                 </div>
@@ -219,108 +269,20 @@ export default async function Home() {
         <RevealOnScroll>
           <section id="projects" className="scroll-mt-28 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-[#ffffff] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+              <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
               </div>
               <div>
-                <h2 className="text-lg sm:text-2xl font-bold tracking-tight">Featured Projects</h2>
+                <h2 className="text-lg sm:text-2xl font-bold tracking-tight">
+                  <span className="inline-block origin-left scale-y-110">
+                    Things I&rsquo;ve Built
+                  </span>
+                </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)]">High-performance enterprise systems &amp; web applications</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-y-5 md:gap-x-[5.8%]">
-              {projects.map((project: any) => (
-                <div key={project.id} className="w-full mx-auto flex flex-col space-y-2.5 group">
-                  <div
-                    className="group/card w-full relative rounded-2xl overflow-hidden border transition-all duration-500 flex flex-col justify-between min-h-[268px] sm:min-h-[292px] border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 hover:shadow-xl bg-[var(--bg-card)] shadow-md"
-                  >
-                    {/* Background Project Image - Crystal Clear (No Blur) */}
-                    {project.image_url ? (
-                      <div className="absolute inset-0 z-0">
-                        <img
-                          src={project.image_url}
-                          alt={project.title}
-                          className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out opacity-100"
-                        />
-                      </div>
-                    ) : (
-                      <div className="absolute inset-0 z-0 bg-gradient-to-br from-[var(--bg-card)] via-[var(--bg)] dark:to-[#292c2b]/30"></div>
-                    )}
-
-                    <div className="relative z-10 px-5 pt-5 pb-3 sm:px-6 sm:pt-6 sm:pb-3.5 flex-1 flex flex-col justify-end">
-
-                      <div className="flex items-center gap-3 text-xs sm:text-sm font-medium pt-1">
-                        {project.github_url && (
-                          <a href={project.github_url} target="_blank"
-                            className="flex items-center gap-1.5 transition rounded-xl border px-3 py-2 text-[var(--text)] bg-[var(--bg-card)] border-[var(--border)] hover:border-[#222222] dark:hover:border-[#f4f4f5] shadow-sm">
-                            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            Source Code
-                          </a>
-                        )}
-                        {project.live_url && (
-                          <a
-                            href={project.live_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Live preview of ${project.title}`}
-                            title="Live Preview"
-                            className="ml-auto w-16 h-10 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-105 opacity-100 md:opacity-0 md:translate-y-1 md:pointer-events-none md:group-hover/card:opacity-100 md:group-hover/card:translate-y-0 md:group-hover/card:pointer-events-auto md:focus-visible:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:pointer-events-auto bg-white/35 text-[#111111] border border-white/60 hover:bg-white/55 dark:bg-white/25 dark:text-[#111111] dark:border-white/40 dark:hover:bg-white/40 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.35)] group/btn"
-                          >
-                            <svg
-                              className="w-6 h-6 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.75)]"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.35"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M5 19L19 5" />
-                              <path d="M9.5 5H19V14.5" />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2 px-1 pt-0.5">
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight transition text-[var(--text)] group-hover:text-[#222222] dark:group-hover:text-[#f4f4f5] pb-2 border-b border-[var(--border)]/70">
-                      {project.title}
-                    </h3>
-
-                    {(project.tech_stack?.length > 0 || project.live_url) && (
-                      <div className="flex items-start justify-between gap-3 pt-0.5">
-                        {project.tech_stack?.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 min-w-0">
-                            {project.tech_stack.map((tech: string, i: number) => (
-                              <span
-                                key={i}
-                                className="inline-block text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-[var(--bg-card)] text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)] shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-105 hover:border-[#222222]/50 dark:hover:border-[#f4f4f5]/50 hover:shadow-md cursor-default"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-
-                        {project.live_url && (
-                          <a
-                            href={project.live_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm sm:text-base font-normal text-[#222222] dark:text-[#f4f4f5] hover:underline underline-offset-4 transition shrink-0 ml-auto -mt-0.5"
-                          >
-                            view site →
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ProjectsSection projects={projects} titleFontClassName={manrope.className} />
           </section>
         </RevealOnScroll>
 
@@ -341,7 +303,7 @@ export default async function Home() {
           <RevealOnScroll>
             <section id="testimonials" className="scroll-mt-28 space-y-6 sm:space-y-8">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-[#ffffff] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+                <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
                   <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                 </div>
                 <div>
@@ -350,34 +312,15 @@ export default async function Home() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {testimonials.map((item: any) => (
-                  <div
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-start">
+                {testimonials.map((item) => (
+                  <TestimonialItem
                     key={item.id}
-                    className="rounded-2xl p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between group bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 shadow-md relative overflow-hidden"
-                  >
-                    <div className="absolute top-4 right-6 text-6xl font-serif text-[#222222]/10 dark:text-[#f4f4f5]/10 select-none pointer-events-none">“</div>
-                    <p className="text-sm sm:text-base leading-relaxed text-[var(--text)] italic relative z-10 mb-6">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                    <div className="flex items-center gap-3.5 pt-4 border-t border-[var(--border)]">
-                      {item.avatar ? (
-                        <img
-                          src={item.avatar}
-                          alt={item.author}
-                          className="w-11 h-11 rounded-xl object-cover border border-[#222222]/30 dark:border-[#f4f4f5]/30 shadow-md shrink-0"
-                        />
-                      ) : (
-                        <div className="w-11 h-11 rounded-xl bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] flex items-center justify-center font-bold text-sm shadow-md shrink-0">
-                          {item.author.charAt(0)}
-                        </div>
-                      )}
-                      <div>
-                        <h3 className="text-sm font-bold text-[var(--text)]">{item.author}</h3>
-                        <p className="text-xs text-[#222222] dark:text-[#f4f4f5] font-medium">{item.role}</p>
-                      </div>
-                    </div>
-                  </div>
+                    author={item.author}
+                    role={item.role}
+                    quote={item.quote}
+                    avatar={item.avatar}
+                  />
                 ))}
               </div>
             </section>
@@ -385,11 +328,11 @@ export default async function Home() {
         )}
 
         {/* ── Contact & Map (Map Hidden on Mobile, Visible on Desktop) ── */}
-        <RevealOnScroll>
-          <section id="contact" className="scroll-mt-28 space-y-6 sm:space-y-8 pt-10 sm:pt-12 border-t border-[var(--border)]">
+        <RevealOnScroll className="mt-5! sm:mt-8!">
+          <section id="contact" className="scroll-mt-28 space-y-6 sm:space-y-8 pt-5 sm:pt-6 border-t border-[var(--border)]">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-[#ffffff] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+                <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
                   <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 </div>
                 <div>
@@ -398,7 +341,7 @@ export default async function Home() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono shadow-md bg-[#ffffff] border border-[#dcdcdc] text-[#222222] dark:bg-[#292c2b] dark:border-[#3d4240] dark:text-[#f4f4f5] font-semibold">
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono shadow-md bg-[#F7F7F7] border border-[#dcdcdc] text-[#222222] dark:bg-[#292c2b] dark:border-[#3d4240] dark:text-[#f4f4f5] font-semibold">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#222222] dark:bg-[#f4f4f5] opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#222222] dark:bg-[#f4f4f5]"></span>
@@ -478,28 +421,27 @@ export default async function Home() {
 
       {/* ── Footer ───────────────────────────────────────────── */}
       <footer className="border-t transition-colors duration-300 border-[var(--border)]/60 pb-20 sm:pb-24">
-        <div className="w-[90%] md:w-[91.2%] max-w-[1055px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:grid sm:grid-cols-3 items-center gap-3 sm:gap-4 text-center">
-
-          <div className="flex items-center justify-center sm:justify-start">
-            <span className="font-extrabold text-sm tracking-wider text-[#222222] dark:text-[#f4f4f5]">
+        <div className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 py-5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <span className="font-extrabold text-sm sm:text-base tracking-wider text-[#222222] dark:text-[#f4f4f5] whitespace-nowrap">
               EYOSIYAS<span className="text-[#222222] dark:text-[#f4f4f5]">.</span>
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-[var(--text-faint)] text-xs">|</span>
+            <span className="hidden sm:inline text-xs sm:text-sm font-mono text-[var(--text-muted)] whitespace-nowrap">
+              Full-Stack Dev · ASTU
+            </span>
+            <span aria-hidden="true" className="text-[var(--text-faint)] text-xs">|</span>
+            <span className="text-xs sm:text-sm text-[var(--text-muted)] whitespace-nowrap">
+              © 2026
             </span>
           </div>
 
-          <span className="text-[11px] font-mono text-[var(--text-muted)] text-center">
-            Full-Stack Dev · ASTU
-          </span>
-
-          <div className="flex items-center justify-center sm:justify-end gap-3 text-[11px] text-[var(--text-muted)]">
-            <a
-              href="#about"
-              className="inline-flex items-center gap-1 font-medium hover:text-[#222222] dark:hover:text-[#f4f4f5] transition-colors"
-            >
-              Back to top <span aria-hidden="true">↑</span>
-            </a>
-            <span className="text-[var(--text-faint)]">|</span>
-            <span>© 2026</span>
-          </div>
+          <a
+            href="#about"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] transition-colors whitespace-nowrap shrink-0"
+          >
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </footer>
     </div>
