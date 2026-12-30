@@ -17,7 +17,7 @@ export default function ThemeToggle({ variant = 'default' }: ThemeToggleProps) {
   const isDark = theme === 'dark';
   const buttonClass =
     variant === 'dock'
-      ? 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 group text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07] cursor-pointer'
+      ? 'w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 group text-[var(--text-muted)] hover:text-[#2B54E8] hover:bg-[#EEF2FF]/80 dark:hover:text-[#9FB4FF] dark:hover:bg-[#2B54E8]/15 cursor-pointer'
       : `p-2 rounded-xl border transition-all duration-300 group
         bg-[var(--bg-card)] border-[var(--border)] text-[var(--text-muted)]
         hover:border-[#222222]/40 hover:text-[#222222] hover:bg-[#222222]/5

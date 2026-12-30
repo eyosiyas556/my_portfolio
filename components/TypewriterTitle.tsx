@@ -54,14 +54,14 @@ export default function TypewriterTitle({
 
   if (variant === 'banner') {
     return (
-      <div className={`${manrope.className} w-full flex flex-col items-center text-center justify-center space-y-2 select-none`}>
-        <h1 className="text-[clamp(30px,8.6vw,44px)] whitespace-nowrap font-bold tracking-tight leading-[1.08] text-white">
+      <div className={`${manrope.className} w-full flex flex-col items-center text-center justify-center space-y-1.5 select-none`}>
+        <h1 className="text-[clamp(30px,8.6vw,44px)] whitespace-nowrap font-extrabold tracking-tight leading-[1.08] text-[#16233B] dark:text-[#f4f6fb]">
           <span>{text1}</span>
-          {step === 1 && <span className="animate-pulse text-white font-bold ml-1">|</span>}
+          {step === 1 && <span className="animate-pulse text-[#16233B] dark:text-[#f4f6fb] font-extrabold ml-1">|</span>}
         </h1>
-        <p className="text-[15px] font-medium tracking-tight leading-snug text-[#9FB4FF] min-h-[1.4em]">
+        <p className="text-[15px] font-bold tracking-tight leading-snug text-[#2B54E8] dark:text-[#7C96FF] min-h-[1.4em]">
           <span>{text2}</span>
-          {step === 2 && <span className="animate-pulse text-[#9FB4FF] font-medium ml-1">|</span>}
+          {step === 2 && <span className="animate-pulse text-[#2B54E8] dark:text-[#7C96FF] font-bold ml-1">|</span>}
         </p>
       </div>
     );

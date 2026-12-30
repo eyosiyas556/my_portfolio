@@ -5,34 +5,29 @@ export default function Loading() {
       {/* Floating bottom dock placeholder (compact on mobile without Testimonials) */}
       <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 h-[50px] sm:h-[60px] w-[300px] sm:w-[440px] rounded-2xl bg-[var(--bg-card)]/85 border border-[var(--border)] backdrop-blur-md animate-pulse" />
 
-      {/* ── Mobile-Only Navy Hero Banner Skeleton ──────── */}
-      <section className="md:hidden w-full bg-[#16233B] border-b border-white/10 rounded-b-[36px] px-4 pt-8 pb-9">
-        <div className="max-w-sm mx-auto flex flex-col items-center space-y-5 animate-pulse">
-          <div className="w-40 h-44 rounded-t-full rounded-b-3xl border-[3px] border-[#5B7CFA]/50 bg-white/10" />
-          <div className="flex flex-col items-center space-y-2.5 w-full">
-            <div className="h-9 w-64 rounded-xl bg-white/15" />
-            <div className="h-5 w-44 rounded-lg bg-[#9FB4FF]/25" />
-            <div className="h-4 w-56 rounded bg-white/10" />
-          </div>
-        </div>
-      </section>
+      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-8 md:pt-3 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
 
-      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-7 md:pt-3 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
-
-        {/* ── Mobile-Only Intro skeleton (bio + full-width buttons + bare icons) ── */}
-        <section className="md:hidden space-y-5">
-          <div className="space-y-2 w-full">
-            <div className="h-4 w-full rounded bg-[var(--bg-card)] animate-pulse" />
-            <div className="h-4 w-11/12 rounded bg-[var(--bg-card)] animate-pulse" />
-            <div className="h-4 w-4/5 rounded bg-[var(--bg-card)] animate-pulse" />
+        {/* ── Mobile-Only Open Centered Hero Skeleton ── */}
+        <section className="md:hidden flex flex-col items-center space-y-5 pt-2 animate-pulse">
+          <div className="p-1.5 rounded-t-full rounded-b-[24px] border-2 border-[#2B54E8]/40 dark:border-[#5B7CFA]/40">
+            <div className="w-36 h-38 rounded-t-full rounded-b-[16px] bg-[var(--bg-card)]" />
           </div>
-          <div className="w-full grid grid-cols-2 gap-3">
-            <div className="h-12 w-full rounded-xl bg-[var(--bg-card)] animate-pulse" />
-            <div className="h-12 w-full rounded-xl bg-[var(--bg-card)] animate-pulse" />
+          <div className="flex flex-col items-center space-y-2 w-full">
+            <div className="h-9 w-64 rounded-xl bg-[var(--bg-card)]" />
+            <div className="h-5 w-44 rounded-lg bg-[#2B54E8]/20" />
           </div>
-          <div className="w-full flex items-center justify-between gap-3">
+          <div className="space-y-2 w-full max-w-xs flex flex-col items-center">
+            <div className="h-4 w-full rounded bg-[var(--bg-card)]" />
+            <div className="h-4 w-11/12 rounded bg-[var(--bg-card)]" />
+            <div className="h-4 w-4/5 rounded bg-[var(--bg-card)]" />
+          </div>
+          <div className="w-full grid grid-cols-2 gap-3 pt-1">
+            <div className="h-12 w-full rounded-xl bg-[#2B54E8]/30" />
+            <div className="h-12 w-full rounded-xl bg-[var(--bg-card)] border border-[var(--border)]" />
+          </div>
+          <div className="w-full flex items-center justify-between gap-3 pt-1">
             {[...Array(4)].map((_, i) => (
-              <div key={i} className="flex-1 h-[48px] flex items-center justify-center animate-pulse">
+              <div key={i} className="flex-1 h-[48px] flex items-center justify-center">
                 <div className="w-[30px] h-[30px] rounded-lg bg-[var(--bg-card)]" />
               </div>
             ))}

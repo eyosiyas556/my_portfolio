@@ -38,20 +38,29 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY < 100) {
-        setActiveSection('about');
+        setActiveSection(sections[0]);
         return;
       }
 
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60;
+      if (nearBottom) {
+        setActiveSection(sections[sections.length - 1]);
+        return;
+      }
+
+      const probe = Math.min(320, window.innerHeight * 0.35);
+      let current: string = sections[0];
       for (const id of sections) {
         const el = document.getElementById(id);
         if (el) {
           const r = el.getBoundingClientRect();
-          if (r.top <= 300 && r.bottom >= 300) {
-            setActiveSection(id);
-            break;
+          if (r.top <= probe) {
+            current = id;
           }
         }
       }
+      setActiveSection(current);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -60,6 +69,13 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
   }, [sections]);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    if (sectionId === 'about' && !isAdmin) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setActiveSection('about');
+      window.history.pushState(null, '', '#about');
+      return;
+    }
     const el = document.getElementById(sectionId);
     if (el) {
       e.preventDefault();
@@ -103,7 +119,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
   };
 
   const tooltipClass =
-    'pointer-events-none hidden sm:block absolute -top-12 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-md bg-[#1a1a1a] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] opacity-0 translate-y-1 group-hover/dock:opacity-100 group-hover/dock:translate-y-0 transition-all duration-200 z-30';
+    'pointer-events-none hidden sm:block absolute -top-12 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-lg text-[11px] font-semibold tracking-wide whitespace-nowrap shadow-md bg-[#16233B] text-white dark:bg-[#2B54E8] dark:text-white opacity-0 translate-y-1 group-hover/dock:opacity-100 group-hover/dock:translate-y-0 transition-all duration-200 z-30';
 
   const themeIndex = sections.length + 1;
   const viewSiteIndex = sections.length + 2;
@@ -115,7 +131,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     >
       <div
         onMouseLeave={() => setHoveredIndex(null)}
-        className={`flex items-center py-1.5 sm:py-2 rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out overflow-visible bg-[#F7F7F7]/85 border-[#e2e2e2] hover:border-[#d0d0d0] shadow-[0_10px_35px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#2a2629]/85 dark:border-[#3d4240] dark:hover:border-[#4b514e] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] ${
+        className={`flex items-center py-1.5 sm:py-2 rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out overflow-visible bg-white/85 border-[#E5E9F0] hover:border-[#2B54E8]/30 shadow-[0_10px_35px_rgba(15,23,42,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#161D2B]/85 dark:border-[#253047] dark:hover:border-[#5B7CFA]/40 dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] ${
           hoveredIndex !== null ? 'gap-0.5 sm:gap-1.5 px-2 sm:px-4' : 'gap-0 sm:gap-1 px-1.5 sm:px-3'
         }`}
       >
@@ -189,15 +205,15 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
                     aria-current={isActive ? 'location' : undefined}
                     className={`relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 ${
                       isActive
-                        ? 'bg-[#222222]/[0.04] text-[#111111] dark:bg-[#f4f4f5]/[0.07] dark:text-[#f4f4f5]'
-                        : 'text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]'
+                        ? 'bg-[#EEF2FF] text-[#2B54E8] dark:bg-[#2B54E8]/20 dark:text-[#9FB4FF]'
+                        : 'text-[var(--text-muted)] hover:text-[#2B54E8] hover:bg-[#EEF2FF]/80 dark:hover:text-[#9FB4FF] dark:hover:bg-[#2B54E8]/15'
                     }`}
                   >
                     {icons[s]}
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-1 sm:bottom-1.5 w-1 h-1 rounded-full bg-[#111111] dark:bg-[#f4f4f5]"
+                        className="absolute bottom-1 sm:bottom-1.5 w-1 h-1 rounded-full bg-[#2B54E8] dark:bg-[#7C96FF]"
                       />
                     )}
                   </a>
@@ -235,7 +251,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
                 <Link
                   href="/"
                   aria-label="View Public Portfolio"
-                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 text-[var(--text-muted)] hover:text-[#111111] hover:bg-[#222222]/[0.04] dark:hover:text-[#f4f4f5] dark:hover:bg-[#f4f4f5]/[0.07]"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center transition-colors duration-200 active:scale-95 text-[var(--text-muted)] hover:text-[#2B54E8] hover:bg-[#EEF2FF]/80 dark:hover:text-[#9FB4FF] dark:hover:bg-[#2B54E8]/15"
                 >
                   <ArrowLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.85} />
                 </Link>

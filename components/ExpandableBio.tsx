@@ -5,10 +5,11 @@ import { ChevronDown } from 'lucide-react';
 
 interface ExpandableBioProps {
   bio: string;
+  align?: 'left' | 'center';
 }
 
 /** Displays a compact bio clamped to 5 lines by default, with a dropdown toggle when overflowing. */
-export default function ExpandableBio({ bio }: ExpandableBioProps) {
+export default function ExpandableBio({ bio, align = 'left' }: ExpandableBioProps) {
   const [expanded, setExpanded] = useState(false);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -34,7 +35,7 @@ export default function ExpandableBio({ bio }: ExpandableBioProps) {
   }, [bio, expanded]);
 
   return (
-    <div className="max-w-2xl">
+    <div className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
       <p
         ref={textRef}
         className={`text-sm sm:text-base leading-relaxed text-[var(--text)]/90 dark:text-[var(--text-muted)] font-normal transition-all duration-200 ${
@@ -45,7 +46,7 @@ export default function ExpandableBio({ bio }: ExpandableBioProps) {
       </p>
 
       {(isOverflowing || expanded) && (
-        <div className="flex justify-start mt-1">
+        <div className={`flex mt-1 ${align === 'center' ? 'justify-center' : 'justify-start'}`}>
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}

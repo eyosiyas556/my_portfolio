@@ -173,61 +173,56 @@ export default async function Home() {
   };
 
   return (
-    <div id="about" className="min-h-screen overflow-x-hidden transition-colors duration-300 bg-[var(--bg)] text-[var(--text)]">
+    <div className="min-h-screen overflow-x-hidden transition-colors duration-300 bg-[var(--bg)] text-[var(--text)]">
+      <div id="about" aria-hidden="true" />
 
       {/* Floating Bottom Dock Navbar */}
       <Navbar profileImageUrl={safeProfile.profile_image_url} />
       <LiveReload />
 
-      {/* ── Mobile-Only Full-Width Navy Hero Banner (Matches reference mockup) ── */}
-      <section className="md:hidden w-full bg-[#16233B] border-b border-white/10 rounded-b-[36px] shadow-md px-4 pt-8 pb-9">
-        <div className="max-w-sm mx-auto flex flex-col items-center text-center space-y-5">
+      {/* Main Container */}
+      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-8 md:pt-3 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
+
+        {/* ── Mobile-Only Open Centered Hero (Circular Photo + Stack) ── */}
+        <section className="md:hidden flex flex-col items-center text-center space-y-5 pt-2">
           {safeProfile.profile_image_url && (
-            <div className="relative w-40 h-44 rounded-t-full rounded-b-3xl overflow-hidden border-[3px] border-[#5B7CFA] transition-all duration-500 shadow-xl group bg-[#1e2e4f]">
-              <img
-                src={safeProfile.profile_image_url}
-                alt={safeProfile.full_name || 'Eyosiyas'}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out"
-              />
+            <div className="shrink-0 p-1.5 rounded-t-full rounded-b-[24px] border-2 border-[#2B54E8] dark:border-[#5B7CFA] transition-colors duration-300">
+              <div className="relative w-36 h-38 rounded-t-full rounded-b-[16px] overflow-hidden shadow-md group bg-[var(--bg-card)]">
+                <img
+                  src={safeProfile.profile_image_url}
+                  alt={safeProfile.full_name || 'Eyosiyas'}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out"
+                />
+              </div>
             </div>
           )}
 
-          <div className="space-y-2 w-full">
-            <TypewriterTitle
-              variant="banner"
-              fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
-              title={safeProfile.title || 'Full-Stack Developer'}
-            />
-            <p className="text-xs text-[#B8C4DC] font-normal tracking-wide">
-              Software Engineering student at ASTU
-            </p>
-          </div>
-        </div>
-      </section>
+          <TypewriterTitle
+            variant="banner"
+            fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
+            title={safeProfile.title || 'Full-Stack Developer'}
+          />
 
-      {/* Main Container */}
-      <main className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 pt-7 md:pt-3 pb-10 sm:pb-12 space-y-10 sm:space-y-16">
+          <ExpandableBio bio={safeProfile.bio} align="center" />
 
-        {/* ── Mobile-Only Intro (Bio + Full-Width Action Buttons + Social Icons) ── */}
-        <section className="md:hidden space-y-5 text-left">
-          <ExpandableBio bio={safeProfile.bio} />
-
-          <div className="w-full grid grid-cols-2 gap-3">
-            <a
-              href="#projects"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[15px] font-semibold transition-all duration-200 bg-[#2B54E8] text-white hover:bg-[#1E43CC] shadow-sm"
-            >
-              View Projects <span aria-hidden="true">↓</span>
-            </a>
+          <div className="w-full grid grid-cols-2 gap-3 pt-1">
             <a
               href="#contact"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[15px] font-semibold transition-all duration-200 bg-[var(--bg-card)]/60 text-[var(--text)] border border-[#222222]/30 dark:border-[#f4f4f5]/30 hover:border-[#222222] dark:hover:border-[#f4f4f5]"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[15px] font-semibold transition-all duration-200 bg-[#2B54E8] text-white hover:bg-[#1E43CC] shadow-sm"
             >
               Let&apos;s Connect <span aria-hidden="true">↓</span>
             </a>
+            <a
+              href="#projects"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl text-[15px] font-semibold transition-all duration-200 bg-white dark:bg-[var(--bg-card)] text-[#16233B] dark:text-[#f4f6fb] border border-[var(--border)] hover:border-[#2B54E8]/40 dark:hover:border-[#5B7CFA]/50"
+            >
+              View Projects <span aria-hidden="true">↓</span>
+            </a>
           </div>
 
-          {renderSocialRow('mobile')}
+          <div className="w-full pt-1">
+            {renderSocialRow('mobile')}
+          </div>
         </section>
 
         {/* ── Desktop-Only Open Hero (Left content + Right offset-ring arch portrait) ── */}
