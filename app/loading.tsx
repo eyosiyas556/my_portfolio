@@ -38,7 +38,9 @@ export default function Loading() {
               </div>
               <div className="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-3 sm:gap-2.5">
                 {[...Array(4)].map((_, i) => (
-                  <div key={i} className="flex-1 sm:flex-none h-[56px] sm:w-11 sm:h-11 rounded-xl bg-[var(--bg-card)] border border-[var(--border)] animate-pulse" />
+                  <div key={i} className="flex-1 sm:flex-none h-[48px] sm:w-11 sm:h-11 flex items-center justify-center sm:rounded-xl sm:bg-[var(--bg-card)] sm:border sm:border-[var(--border)] animate-pulse">
+                    <div className="w-[30px] h-[30px] sm:hidden rounded-lg bg-[var(--bg-card)]" />
+                  </div>
                 ))}
               </div>
             </div>
@@ -56,13 +58,13 @@ export default function Loading() {
           </div>
           <div className="space-y-6 ml-4 sm:ml-6">
             {[...Array(2)].map((_, i) => (
-              <div key={i} className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] animate-pulse space-y-3">
+              <div key={i} className="p-5 sm:p-6 rounded-2xl bg-transparent border border-[var(--border)]/55 animate-pulse space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="space-y-2.5 flex-1">
                     <div className="h-5 w-3/4 rounded-md bg-[var(--bg)]" />
                     <div className="h-3.5 w-44 rounded bg-[var(--bg)]" />
                   </div>
-                  <div className="md:hidden w-7 h-7 rounded-lg bg-[var(--bg)] shrink-0" />
+                  <div className="md:hidden w-4 h-3 rounded-sm bg-[var(--bg)] shrink-0" />
                 </div>
                 <div className="hidden md:block pt-3 border-t border-[var(--border)]/70 space-y-2">
                   <div className="h-3.5 w-full rounded bg-[var(--bg)]" />
@@ -85,7 +87,7 @@ export default function Loading() {
 
           <div className="space-y-4 md:space-y-0">
             {/* Mobile-only unified segmented filter bar */}
-            <div className="flex md:hidden items-center gap-1 p-1 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] animate-pulse">
+            <div className="flex md:hidden items-center gap-1 p-1 rounded-2xl border border-[var(--border)]/55 bg-transparent animate-pulse">
               <div className="flex-1 h-8 rounded-xl bg-[var(--bg)]" />
               <div className="flex-1 h-8 rounded-xl bg-transparent" />
             </div>
@@ -97,7 +99,7 @@ export default function Loading() {
                   <div className="space-y-2.5 px-1 pt-0.5">
                     <div className="h-6 w-48 rounded-lg bg-[var(--bg-card)] animate-pulse" />
                     <div className="h-px w-full bg-[var(--border)]/70" />
-                    <div className="h-11 w-full rounded-xl bg-[var(--bg-card)] border border-[var(--border)] animate-pulse" />
+                    <div className="h-11 w-full rounded-xl bg-transparent border border-[var(--border)]/55 animate-pulse" />
                   </div>
                 </div>
               ))}
@@ -177,7 +179,7 @@ export default function Loading() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {[...Array(2)].map((_, i) => (
-              <div key={i} className="rounded-2xl p-5 sm:p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] animate-pulse space-y-4">
+              <div key={i} className="rounded-2xl p-5 sm:p-6 md:p-8 bg-transparent border border-[var(--border)]/55 animate-pulse space-y-4">
                 <div className="hidden md:block space-y-2 pb-4 border-b border-[var(--border)]">
                   <div className="h-4 w-full rounded bg-[var(--bg)]" />
                   <div className="h-4 w-5/6 rounded bg-[var(--bg)]" />
@@ -190,7 +192,7 @@ export default function Loading() {
                       <div className="h-3 w-40 rounded bg-[var(--bg)]" />
                     </div>
                   </div>
-                  <div className="md:hidden w-8 h-8 rounded-lg bg-[var(--bg)] shrink-0" />
+                  <div className="md:hidden w-4 h-3 rounded-sm bg-[var(--bg)] shrink-0" />
                 </div>
               </div>
             ))}

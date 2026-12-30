@@ -41,7 +41,7 @@ export default function ExperienceItem({
       {/* Timeline Node Dot */}
       <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 border-[#222222] dark:border-[#f4f4f5] bg-[var(--bg)] group-hover:scale-125 transition duration-300 shadow-md" />
 
-      <div className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-card)]/80 border border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 shadow-md transition-all duration-300">
+      <div className="p-5 sm:p-6 rounded-2xl bg-transparent border border-[var(--border)]/55 hover:border-[var(--border)] transition-all duration-300">
         {hasDescription ? (
           <>
             {/* Mobile interactive dropdown header */}
@@ -56,7 +56,7 @@ export default function ExperienceItem({
                 {metaRow}
                 <span
                   aria-hidden="true"
-                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] group-hover:text-[var(--text)] group-hover:border-[#222222]/30 dark:group-hover:border-[#f4f4f5]/30 transition-all duration-200 shrink-0"
+                  className="inline-flex items-center justify-center w-6 h-6 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors duration-200 shrink-0"
                 >
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}

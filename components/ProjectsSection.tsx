@@ -40,7 +40,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
         <div
           role="tablist"
           aria-label="Filter projects"
-          className="flex md:hidden items-center gap-1 p-1 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] shadow-xs overflow-x-auto"
+          className="flex md:hidden items-center gap-1 p-1 rounded-2xl border border-[var(--border)]/55 bg-transparent overflow-x-auto"
         >
           {projects.map((project) => {
             const isSelected = project.id === activeId;
@@ -157,7 +157,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                 </h3>
 
                 {techStack.length > 0 && (
-                  <div className="w-full rounded-xl border border-[var(--border)] bg-[#F7F7F7] dark:bg-[var(--bg-card)] shadow-sm overflow-hidden py-2">
+                  <div className="w-full rounded-xl border border-[var(--border)]/55 bg-transparent overflow-hidden py-2">
                     <div
                       className="group/marquee w-full overflow-hidden"
                       style={{
@@ -177,7 +177,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                           {techStack.map((tech, i) => (
                             <span
                               key={`a-${i}`}
-                              className="inline-block whitespace-nowrap text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-white/85 dark:bg-[var(--bg)]/70 text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)]/80 transition-colors duration-200 hover:border-[#222222]/50 dark:hover:border-[#f4f4f5]/50 cursor-default"
+                              className="inline-block whitespace-nowrap text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-transparent text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)]/55 transition-colors duration-200 hover:border-[var(--border)] cursor-default"
                             >
                               {tech}
                             </span>
@@ -187,7 +187,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                           {techStack.map((tech, i) => (
                             <span
                               key={`b-${i}`}
-                              className="inline-block whitespace-nowrap text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-white/85 dark:bg-[var(--bg)]/70 text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)]/80 transition-colors duration-200 hover:border-[#222222]/50 dark:hover:border-[#f4f4f5]/50 cursor-default"
+                              className="inline-block whitespace-nowrap text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-transparent text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)]/55 transition-colors duration-200 hover:border-[var(--border)] cursor-default"
                             >
                               {tech}
                             </span>

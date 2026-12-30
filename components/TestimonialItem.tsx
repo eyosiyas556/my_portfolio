@@ -40,7 +40,7 @@ export default function TestimonialItem({
   );
 
   return (
-    <div className="rounded-2xl p-5 sm:p-6 md:p-8 transition-all duration-300 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 shadow-md relative overflow-hidden group">
+    <div className="rounded-2xl p-5 sm:p-6 md:p-8 transition-all duration-300 bg-transparent border border-[var(--border)]/55 hover:border-[var(--border)] relative overflow-hidden group">
       {/* Mobile collapsible layout */}
       <div className="md:hidden">
         <button
@@ -52,7 +52,7 @@ export default function TestimonialItem({
           {authorBlock}
           <span
             aria-hidden="true"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] group-hover:text-[var(--text)] group-hover:border-[#222222]/30 dark:group-hover:border-[#f4f4f5]/30 transition-all duration-200 shrink-0"
+            className="inline-flex items-center justify-center w-6 h-6 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors duration-200 shrink-0"
           >
             <ChevronDown
               className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}

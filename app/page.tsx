@@ -104,7 +104,7 @@ export default async function Home() {
           {/* Right: Pill, Bio, CTA Buttons & Social Icons (3rd on both mobile and desktop) */}
           <div className="order-3 md:order-3 flex-1 flex flex-col justify-between md:min-h-[244px] space-y-5 text-left">
             <div className="space-y-4">
-              <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] shadow-xs">
+              <div className="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-transparent border border-[var(--border)]/55 text-[var(--text)]">
                 <MapPin className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                 <span>ASTU • {safeContact.location} • Software Engineering</span>
               </div>
@@ -207,7 +207,7 @@ export default async function Home() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={item.label}
-                        className="w-full h-[56px] sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-105 sm:group-hover/social:scale-110 bg-[var(--bg-card)] border-[var(--border)] group-hover/social:border-[#222222]/50 dark:group-hover/social:border-[#f4f4f5]/50 shadow-xs group-hover/social:shadow-md"
+                        className="w-full h-[48px] sm:w-11 sm:h-11 rounded-xl border border-transparent bg-transparent shadow-none sm:bg-[var(--bg-card)] sm:border-[var(--border)] sm:shadow-xs flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-105 sm:group-hover/social:scale-110 sm:group-hover/social:border-[#222222]/50 sm:dark:group-hover/social:border-[#f4f4f5]/50 sm:group-hover/social:shadow-md"
                       >
                         <span className="transition-transform duration-300 group-hover/social:rotate-6">
                           {item.icon}
@@ -225,7 +225,7 @@ export default async function Home() {
         <RevealOnScroll>
           <section id="experience" className="scroll-mt-28 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+              <div className="p-2.5 rounded-xl bg-transparent text-[#222222] border border-[var(--border)]/55 dark:text-[#f4f4f5]">
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </div>
               <div>
@@ -250,7 +250,7 @@ export default async function Home() {
                 ))}
               </div>
             ) : (
-              <div className="flex items-center gap-4 p-6 rounded-2xl border border-dashed border-[#222222]/20 bg-[#F7F7F7] dark:border-[#3d4240] dark:bg-[#292c2b] text-[var(--text-muted)]">
+              <div className="flex items-center gap-4 p-6 rounded-2xl border border-dashed border-[var(--border)]/60 bg-transparent text-[var(--text-muted)]">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#222222]/5 dark:bg-[#f4f4f5]/10 border border-[#222222]/10 dark:border-[#f4f4f5]/20 text-[#222222] dark:text-[#f4f4f5]">
                   <Briefcase className="w-5 h-5" />
                 </div>
@@ -267,7 +267,7 @@ export default async function Home() {
         <RevealOnScroll>
           <section id="projects" className="scroll-mt-28 space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+              <div className="p-2.5 rounded-xl bg-transparent text-[#222222] border border-[var(--border)]/55 dark:text-[#f4f4f5]">
                 <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
               </div>
               <div>
@@ -299,7 +299,7 @@ export default async function Home() {
           <RevealOnScroll>
             <section id="testimonials" className="scroll-mt-28 space-y-6 sm:space-y-8">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
+                <div className="p-2.5 rounded-xl bg-transparent text-[#222222] border border-[var(--border)]/55 dark:text-[#f4f4f5]">
                   <svg className="w-6 h-6 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                 </div>
                 <div>
