@@ -56,16 +56,21 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
     <section id="github-contributions" className="scroll-mt-12 space-y-4">
       {/* Top Section Header */}
       <div className="flex items-baseline justify-between gap-4 px-0.5">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
-          Continuous <span className="font-normal text-[var(--text-muted)]">activity.</span>
-        </h2>
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
+            Continuous <span className="text-[#2B54E8] dark:text-[#7C96FF]">activity</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+            @{data.username} on GitHub
+          </p>
+        </div>
         <span className="text-xs font-mono text-[var(--text-muted)]">
           {data.isFallback ? '—' : `${data.totalContributions.toLocaleString()} contributions`}
         </span>
       </div>
 
-      {/* Main Monochrome Activity Card */}
-      <div className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border)] shadow-md p-5 sm:p-7 space-y-6 transition-colors duration-300">
+      {/* Main Activity Card */}
+      <div className="rounded-2xl bg-white dark:bg-[var(--bg-card)] border border-[var(--border)] shadow-[0_2px_12px_rgba(15,23,42,0.04)] p-5 sm:p-7 space-y-6 transition-colors duration-300">
 
         {/* Card Top Bar */}
         <div className="flex items-center justify-between gap-3">

@@ -40,7 +40,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
         <div
           role="tablist"
           aria-label="Filter projects"
-          className="flex md:hidden items-center gap-1 p-1 rounded-2xl border border-[var(--border)]/55 bg-transparent overflow-x-auto"
+          className="flex md:hidden items-center gap-1 p-1 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] overflow-x-auto"
         >
           {projects.map((project) => {
             const isSelected = project.id === activeId;
@@ -53,7 +53,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                 onClick={() => setSelectedId(project.id)}
                 className={`flex-1 min-w-fit px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#1a1a1a] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] shadow-sm'
+                    ? 'bg-[#2B54E8] text-white shadow-sm'
                     : 'bg-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
@@ -80,11 +80,11 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
           return (
             <div
               key={project.id}
-              className={`w-full mx-auto flex-col space-y-2.5 group ${
+              className={`w-full mx-auto flex-col p-3 sm:p-4 rounded-2xl bg-white dark:bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40 shadow-[0_2px_12px_rgba(15,23,42,0.04)] hover:shadow-md transition-all duration-300 space-y-3.5 group ${
                 isSelected ? 'flex' : 'hidden md:flex'
               }`}
             >
-              <div className="group/card w-full relative rounded-2xl overflow-hidden border transition-all duration-500 flex flex-col justify-between min-h-[268px] sm:min-h-[292px] border-[var(--border)] hover:border-[#222222]/40 dark:hover:border-[#f4f4f5]/40 hover:shadow-xl bg-[var(--bg-card)] shadow-md">
+              <div className="group/card w-full relative rounded-xl overflow-hidden border border-[var(--border)] transition-all duration-500 flex flex-col justify-between min-h-[252px] sm:min-h-[272px] bg-[var(--bg-card)]">
                 {/* Background Project Image - Crystal Clear (No Blur) */}
                 {project.live_url ? (
                   <a
@@ -149,22 +149,22 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                 </div>
               </div>
 
-              <div className="space-y-2.5 px-1 pt-0.5">
+              <div className="space-y-2.5 px-1 pb-1">
                 <h3
-                  className={`${titleFontClassName} text-lg sm:text-xl font-bold tracking-tight transition text-[var(--text)] group-hover:text-[#222222] dark:group-hover:text-[#f4f4f5] pb-2 border-b border-[var(--border)]/70`}
+                  className={`${titleFontClassName} text-base sm:text-lg font-bold tracking-tight transition text-[#16233B] dark:text-[#f4f6fb] group-hover:text-[#2B54E8] dark:group-hover:text-[#7C96FF]`}
                 >
-                  <span className="inline-block origin-left scale-y-110">{project.title}</span>
+                  {project.title}
                 </h3>
 
                 {techStack.length > 0 && (
-                  <div className="w-full rounded-xl border border-[var(--border)]/55 bg-transparent overflow-hidden py-2">
+                  <div className="w-full overflow-hidden py-0.5">
                     <div
                       className="group/marquee w-full overflow-hidden"
                       style={{
                         maskImage:
-                          'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)',
+                          'linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent)',
                         WebkitMaskImage:
-                          'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)',
+                          'linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent)',
                       }}
                     >
                       <div
@@ -177,7 +177,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                           {techStack.map((tech, i) => (
                             <span
                               key={`a-${i}`}
-                              className="inline-block whitespace-nowrap text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-transparent text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)]/55 transition-colors duration-200 hover:border-[var(--border)] cursor-default"
+                              className="inline-block whitespace-nowrap text-[11px] px-2.5 py-1 rounded-full font-medium bg-[#F5F7FA] text-[var(--text-muted)] border border-[var(--border)] dark:bg-[var(--bg)] dark:text-[#e2e8f0] cursor-default"
                             >
                               {tech}
                             </span>
@@ -187,7 +187,7 @@ export default function ProjectsSection({ projects, titleFontClassName }: Projec
                           {techStack.map((tech, i) => (
                             <span
                               key={`b-${i}`}
-                              className="inline-block whitespace-nowrap text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-mono font-medium bg-transparent text-[#222222] dark:text-[#f4f4f5] border border-[var(--border)]/55 transition-colors duration-200 hover:border-[var(--border)] cursor-default"
+                              className="inline-block whitespace-nowrap text-[11px] px-2.5 py-1 rounded-full font-medium bg-[#F5F7FA] text-[var(--text-muted)] border border-[var(--border)] dark:bg-[var(--bg)] dark:text-[#e2e8f0] cursor-default"
                             >
                               {tech}
                             </span>

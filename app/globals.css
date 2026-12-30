@@ -6,30 +6,30 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ── Dark mode (60-30-10 rule: 60% #1d1f1e, 30% #292c2b, 10% #f4f4f5) ── */
+/* ── Dark mode (Deep Midnight Navy & Royal Blue accents) ── */
 :root, html.dark {
-  --bg:          #1d1f1e;   /* 60% Dominant canvas */
-  --bg-card:     #292c2b;   /* 30% Secondary surface card */
-  --bg-card2:    #242726;   /* slightly deeper card surface */
-  --border:      #3d4240;   /* crisp subtle card border */
-  --text:        #f4f4f5;   /* 10% accent & primary text */
-  --text-muted:  #a3aaa8;   /* readable muted secondary text */
-  --text-faint:  #6c7573;   /* faint labels */
-  --accent:      #f4f4f5;   /* 10% Accent */
-  --accent-text: #1d1f1e;   /* text on accent */
+  --bg:          #0f141f;   /* Dominant canvas */
+  --bg-card:     #161d2b;   /* Secondary surface card */
+  --bg-card2:    #121826;   /* Slightly deeper card surface */
+  --border:      #253047;   /* Soft crisp card border */
+  --text:        #f4f6fb;   /* Primary text */
+  --text-muted:  #9aa5b8;   /* Readable muted secondary text */
+  --text-faint:  #64748b;   /* Faint labels */
+  --accent:      #5b7cfa;   /* Accent */
+  --accent-text: #ffffff;   /* Text on accent */
 }
 
-/* ── Light mode (60-30-10 rule: 60% #ededed, 30% #ffffff, 10% #222222) ─ */
+/* ── Light mode (Crisp White, Soft Cool Card & Royal Blue) ─ */
 html.light {
-  --bg:          #ededed;   /* 60% Dominant canvas */
-  --bg-card:     #f7f7f7;   /* 30% Secondary soft white card */
-  --bg-card2:    #f5f5f5;   /* subtle card surface */
-  --border:      #dcdcdc;   /* crisp subtle card border */
-  --text:        #111111;   /* deep clear readable text */
-  --text-muted:  #555555;   /* readable secondary text */
-  --text-faint:  #777777;   /* faint labels */
-  --accent:      #222222;   /* 10% Accent */
-  --accent-text: #ffffff;   /* text on accent */
+  --bg:          #ffffff;   /* Dominant canvas */
+  --bg-card:     #f5f7fa;   /* Secondary soft cool-gray card */
+  --bg-card2:    #eef2f7;   /* Subtle card surface */
+  --border:      #e5e9f0;   /* Soft hairline border */
+  --text:        #0f172a;   /* Deep navy-black readable text */
+  --text-muted:  #4b5563;   /* Readable secondary text */
+  --text-faint:  #94a3b8;   /* Faint labels */
+  --accent:      #2b54e8;   /* Royal blue accent */
+  --accent-text: #ffffff;   /* Text on accent */
 }
 
 @theme inline {

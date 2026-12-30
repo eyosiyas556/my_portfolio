@@ -10,7 +10,7 @@ interface TestimonialItemProps {
   avatar?: string | null;
 }
 
-/** Recommendation card: collapsed behind a dropdown on mobile, original open quote card on desktop. */
+/** Recommendation card: soft cool surface, open quote on desktop, collapsible on mobile. */
 export default function TestimonialItem({
   author,
   role,
@@ -20,34 +20,34 @@ export default function TestimonialItem({
   const [expanded, setExpanded] = useState(false);
 
   const authorBlock = (
-    <div className="flex items-center gap-3.5 min-w-0">
+    <div className="flex items-center gap-3 min-w-0">
       {avatar ? (
         <img
           src={avatar}
           alt={author}
-          className="w-11 h-11 rounded-xl object-cover border border-[#222222]/30 dark:border-[#f4f4f5]/30 shadow-md shrink-0"
+          className="w-10 h-10 rounded-full object-cover border border-[var(--border)] shrink-0"
         />
       ) : (
-        <div className="w-11 h-11 rounded-xl bg-[#222222] text-white dark:bg-[#f4f4f5] dark:text-[#1d1f1e] flex items-center justify-center font-bold text-sm shadow-md shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[#2B54E8] text-white flex items-center justify-center font-bold text-sm shrink-0">
           {author.charAt(0)}
         </div>
       )}
       <div className="min-w-0">
-        <h3 className="text-sm font-bold text-[var(--text)] truncate">{author}</h3>
-        <p className="text-xs text-[#222222] dark:text-[#f4f4f5] font-medium truncate">{role}</p>
+        <h3 className="text-sm font-bold text-[#16233B] dark:text-[#f4f6fb] truncate">{author}</h3>
+        <p className="text-xs text-[var(--text-muted)] truncate">{role}</p>
       </div>
     </div>
   );
 
   return (
-    <div className="rounded-2xl p-5 sm:p-6 md:p-8 transition-all duration-300 bg-transparent border border-[var(--border)]/55 hover:border-[var(--border)] relative overflow-hidden group">
+    <div className="rounded-2xl p-5 sm:p-6 md:p-7 transition-colors duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40 relative overflow-hidden group">
       {/* Mobile collapsible layout */}
       <div className="md:hidden">
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
-          className="w-full flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/30 dark:focus-visible:ring-[#f4f4f5]/30 rounded-xl"
+          className="w-full flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B54E8]/30 rounded-xl"
         >
           {authorBlock}
           <span
@@ -65,32 +65,20 @@ export default function TestimonialItem({
             expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
           }`}
         >
-          <div className="overflow-hidden relative">
-            <div
-              aria-hidden="true"
-              className="absolute -top-1 right-1 text-5xl font-serif text-[#222222]/10 dark:text-[#f4f4f5]/10 select-none pointer-events-none"
-            >
-              &ldquo;
-            </div>
-            <p className="pt-4 mt-4 border-t border-[var(--border)]/70 text-sm leading-relaxed text-[var(--text)] italic relative z-10 pr-6">
+          <div className="overflow-hidden">
+            <p className="pt-4 mt-4 border-t border-[var(--border)] text-sm leading-relaxed text-[var(--text-muted)] italic">
               &ldquo;{quote}&rdquo;
             </p>
           </div>
         </div>
       </div>
 
-      {/* Desktop original open layout (no dropdown) */}
+      {/* Desktop clean open layout */}
       <div className="hidden md:flex flex-col justify-between h-full">
-        <div
-          aria-hidden="true"
-          className="absolute top-4 right-6 text-6xl font-serif text-[#222222]/10 dark:text-[#f4f4f5]/10 select-none pointer-events-none"
-        >
-          &ldquo;
-        </div>
-        <p className="text-base leading-relaxed text-[var(--text)] italic relative z-10 mb-6">
+        <p className="text-sm leading-relaxed text-[var(--text-muted)] italic mb-5">
           &ldquo;{quote}&rdquo;
         </p>
-        <div className="pt-4 border-t border-[var(--border)]">{authorBlock}</div>
+        <div>{authorBlock}</div>
       </div>
     </div>
   );

@@ -10,9 +10,14 @@ const manrope = Manrope({
 interface TypewriterProps {
   fullName: string;
   title: string;
+  variant?: 'default' | 'banner' | 'desktop';
 }
 
-export default function TypewriterTitle({ fullName, title }: TypewriterProps) {
+export default function TypewriterTitle({
+  fullName,
+  title,
+  variant = 'default',
+}: TypewriterProps) {
   const nameParts = fullName.split(' ');
   const shortName = nameParts.length > 2 ? `${nameParts[0]} ${nameParts[1]}` : fullName;
 
@@ -34,7 +39,7 @@ export default function TypewriterTitle({ fullName, title }: TypewriterProps) {
       if (text1.length < line1.length) {
         timer = setTimeout(() => setText1(line1.slice(0, text1.length + 1)), 80);
       } else {
-        timer = setTimeout(() => setStep(2), 200);
+        timer = setTimeout(() => setStep(2), 350);
       }
     } else if (step === 2) {
       if (text2.length < line2.length) {
@@ -46,6 +51,36 @@ export default function TypewriterTitle({ fullName, title }: TypewriterProps) {
 
     return () => clearTimeout(timer);
   }, [text1, text2, step, line1, line2]);
+
+  if (variant === 'banner') {
+    return (
+      <div className={`${manrope.className} w-full flex flex-col items-center text-center justify-center space-y-2 select-none`}>
+        <h1 className="text-[clamp(30px,8.6vw,44px)] whitespace-nowrap font-bold tracking-tight leading-[1.08] text-white">
+          <span>{text1}</span>
+          {step === 1 && <span className="animate-pulse text-white font-bold ml-1">|</span>}
+        </h1>
+        <p className="text-[15px] font-medium tracking-tight leading-snug text-[#9FB4FF] min-h-[1.4em]">
+          <span>{text2}</span>
+          {step === 2 && <span className="animate-pulse text-[#9FB4FF] font-medium ml-1">|</span>}
+        </p>
+      </div>
+    );
+  }
+
+  if (variant === 'desktop') {
+    return (
+      <div className={`${manrope.className} w-full flex flex-col justify-start space-y-2.5 select-none`}>
+        <h1 className="text-5xl lg:text-[58px] whitespace-nowrap font-extrabold tracking-tight leading-[1.06] text-[#16233B] dark:text-[#f4f4f5]">
+          <span>{text1}</span>
+          {step === 1 && <span className="animate-pulse text-[#16233B] dark:text-[#f4f4f5] font-extrabold ml-1">|</span>}
+        </h1>
+        <p className="text-xl lg:text-[26px] font-bold tracking-tight leading-snug text-[#2B54E8] dark:text-[#7C96FF] min-h-[1.35em]">
+          <span>{text2}</span>
+          {step === 2 && <span className="animate-pulse text-[#2B54E8] dark:text-[#7C96FF] font-bold ml-1">|</span>}
+        </p>
+      </div>
+    );
+  }
 
   // Double drop-shadow style string for Tailwind dark mode
   const attractiveShadow = "dark:[filter:drop-shadow(0px_2px_4px_rgba(0,0,0,0.8))]";

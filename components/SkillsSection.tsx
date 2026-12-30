@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Layers } from 'lucide-react';
 import { getTechBadge } from './SkillBadge';
 
 export interface SkillItem {
@@ -90,18 +89,13 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
   const [activeTab, setActiveTab] = useState<string>('all');
 
   const sectionHeader = (
-    <div className="flex items-center gap-3">
-      <div className="p-2.5 rounded-xl bg-[#F7F7F7] text-[#222222] border border-[#dcdcdc] shadow-sm dark:bg-[#292c2b] dark:text-[#f4f4f5] dark:border-[#3d4240]">
-        <Layers className="w-6 h-6" strokeWidth={2} />
-      </div>
-      <div>
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#111111] dark:text-[#f4f4f5]">
-          What I <span className="font-normal text-[var(--text-muted)]">Work With</span>
-        </h2>
-        <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-          Tools and technologies I use to take ideas from database to deployment.
-        </p>
-      </div>
+    <div>
+      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
+        What I <span className="text-[#2B54E8] dark:text-[#7C96FF]">Work With</span>
+      </h2>
+      <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+        Tools and technologies I use to take ideas from database to deployment.
+      </p>
     </div>
   );
 
@@ -240,7 +234,7 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
             </span>
             <span
               aria-hidden="true"
-              className="w-[2px] md:w-[3px] h-10 md:h-16 rounded-full bg-[#222222] dark:bg-[#f4f4f5]"
+              className="w-[2px] md:w-[3px] h-10 md:h-16 rounded-full bg-[#2B54E8] dark:bg-[#5B7CFA]"
             />
           </div>
 
@@ -297,8 +291,8 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
                     <span
                       className={`block w-[2px] md:w-[3px] rounded-full transition-all duration-300 ${
                         isActive
-                          ? 'h-5 sm:h-7 md:h-9 bg-[#222222] dark:bg-[#f4f4f5]'
-                          : 'h-4 sm:h-5 md:h-7 bg-[var(--border)] group-hover/tab:bg-[var(--text-muted)]'
+                          ? 'h-5 sm:h-7 md:h-9 bg-[#2B54E8] dark:bg-[#5B7CFA]'
+                          : 'h-4 sm:h-5 md:h-7 bg-[var(--border)] group-hover/tab:bg-[#5B7CFA]'
                       }`}
                     />
                   </button>

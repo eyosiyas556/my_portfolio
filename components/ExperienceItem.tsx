@@ -11,7 +11,7 @@ interface ExperienceItemProps {
   description?: string | null;
 }
 
-/** Timeline entry: collapsed behind a dropdown button on mobile, always expanded on desktop. */
+/** Experience card: soft cool surface, 2-column date/details on desktop, collapsible on mobile. */
 export default function ExperienceItem({
   role,
   company,
@@ -22,74 +22,93 @@ export default function ExperienceItem({
   const [expanded, setExpanded] = useState(false);
   const hasDescription = Boolean(description && description.trim().length > 0);
 
-  const metaRow = (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[var(--text-muted)]">
-      <span className="uppercase tracking-wider text-[11px]">{type}</span>
-      <span aria-hidden="true" className="opacity-50">·</span>
-      <span className="font-semibold text-[#222222] dark:text-[#f4f4f5]">{period}</span>
-    </div>
-  );
-
-  const titleEl = (
-    <h3 className="text-base sm:text-lg font-bold text-[var(--text)] mb-2">
-      {role} <span className="text-[#222222] dark:text-[#f4f4f5] font-medium">@ {company}</span>
-    </h3>
-  );
-
   return (
-    <div className="relative pl-6 sm:pl-8 group">
-      {/* Timeline Node Dot */}
-      <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 border-[#222222] dark:border-[#f4f4f5] bg-[var(--bg)] group-hover:scale-125 transition duration-300 shadow-md" />
+    <div className="group">
+      <div className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40 transition-colors duration-200">
+        {/* ── Mobile collapsible layout ── */}
+        <div className="md:hidden">
+          {hasDescription ? (
+            <>
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                aria-expanded={expanded}
+                className="w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2B54E8]/30 rounded-lg"
+              >
+                <h3 className="text-base font-bold text-[#16233B] dark:text-[#f4f6fb] mb-1.5">
+                  {role}
+                </h3>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                    <span className="font-semibold text-[#2B54E8] dark:text-[#7C96FF]">
+                      {period}
+                    </span>
+                    <span aria-hidden="true" className="text-[var(--text-faint)]">·</span>
+                    <span className="text-[var(--text-muted)]">{company}</span>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center w-6 h-6 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors duration-200 shrink-0"
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+                    />
+                  </span>
+                </div>
+              </button>
 
-      <div className="p-5 sm:p-6 rounded-2xl bg-transparent border border-[var(--border)]/55 hover:border-[var(--border)] transition-all duration-300">
-        {hasDescription ? (
-          <>
-            {/* Mobile interactive dropdown header */}
-            <button
-              type="button"
-              onClick={() => setExpanded((prev) => !prev)}
-              aria-expanded={expanded}
-              className="md:hidden w-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/30 dark:focus-visible:ring-[#f4f4f5]/30 rounded-lg"
-            >
-              {titleEl}
-              <div className="flex items-center justify-between gap-3">
-                {metaRow}
-                <span
-                  aria-hidden="true"
-                  className="inline-flex items-center justify-center w-6 h-6 text-[var(--text-muted)] group-hover:text-[var(--text)] transition-colors duration-200 shrink-0"
-                >
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
-                  />
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="pt-3 mt-3 border-t border-[var(--border)] text-xs leading-relaxed text-[var(--text-muted)]">
+                    {description}
+                  </p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div>
+              <h3 className="text-base font-bold text-[#16233B] dark:text-[#f4f6fb] mb-1.5">
+                {role}
+              </h3>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                <span className="font-semibold text-[#2B54E8] dark:text-[#7C96FF]">
+                  {period}
                 </span>
-              </div>
-            </button>
-
-            {/* Desktop static header (no dropdown) */}
-            <div className="hidden md:block">
-              {titleEl}
-              {metaRow}
-            </div>
-
-            {/* Description: collapsible on mobile, always visible on desktop */}
-            <div
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:grid-rows-[1fr] md:opacity-100 ${
-                expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-              }`}
-            >
-              <div className="overflow-hidden">
-                <p className="pt-3 mt-3 border-t border-[var(--border)]/70 text-xs sm:text-sm leading-relaxed text-[var(--text-muted)]">
-                  {description}
-                </p>
+                <span aria-hidden="true" className="text-[var(--text-faint)]">·</span>
+                <span className="text-[var(--text-muted)]">{company}</span>
               </div>
             </div>
-          </>
-        ) : (
-          <div>
-            {titleEl}
-            {metaRow}
+          )}
+        </div>
+
+        {/* ── Desktop 2-column editorial layout (date left + details right) ── */}
+        <div className="hidden md:grid md:grid-cols-[128px_minmax(0,1fr)] gap-6 items-start">
+          <div className="pt-0.5">
+            <span className="text-xs font-bold tracking-tight text-[#2B54E8] dark:text-[#7C96FF]">
+              {period}
+            </span>
           </div>
-        )}
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <h3 className="text-base font-bold text-[#16233B] dark:text-[#f4f6fb]">
+                {role}
+              </h3>
+              <span className="text-[11px] font-medium text-[var(--text-faint)] uppercase tracking-wider">
+                {type}
+              </span>
+            </div>
+            <p className="text-xs font-medium text-[var(--text-muted)]">{company}</p>
+            {hasDescription && (
+              <p className="pt-1.5 text-[13px] leading-relaxed text-[var(--text-muted)]">
+                {description}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
