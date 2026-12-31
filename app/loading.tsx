@@ -147,9 +147,8 @@ export default function Loading() {
                 {[...Array(5)].map((_, i) => (
                   <div
                     key={i}
-                    className={`w-[2px] md:w-[3px] rounded-full ${
-                      i === 0 ? 'h-5 sm:h-7 md:h-9 bg-[var(--text-muted)]' : 'h-4 sm:h-5 md:h-7 bg-[var(--border)]'
-                    }`}
+                    className={`w-[2px] md:w-[3px] rounded-full ${i === 0 ? 'h-5 sm:h-7 md:h-9 bg-[var(--text-muted)]' : 'h-4 sm:h-5 md:h-7 bg-[var(--border)]'
+                      }`}
                   />
                 ))}
               </div>
@@ -208,18 +207,28 @@ export default function Loading() {
           </div>
         </section>
 
-        {/* ── Contact & Map skeleton (halved gap, 50/50) ── */}
-        <section className="mt-5! sm:mt-8! space-y-6 sm:space-y-8 pt-5 sm:pt-6">
-          <div className="flex items-end justify-between flex-wrap gap-4">
-            <div className="space-y-1.5">
-              <div className="h-6 w-36 rounded-lg bg-[var(--bg-card)] animate-pulse" />
-              <div className="h-3.5 w-60 rounded bg-[var(--bg-card)] animate-pulse" />
+        {/* ── Contact skeleton (map removed, editorial 2-col split) ── */}
+        <section className="mt-5! sm:mt-8! pt-5 sm:pt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-6 animate-pulse">
+              <div className="space-y-4">
+                <div className="h-4 w-44 rounded bg-[var(--bg-card)]" />
+                <div className="h-10 w-56 rounded-xl bg-[var(--bg-card)]" />
+                <div className="space-y-2">
+                  <div className="h-4 w-72 max-w-full rounded bg-[var(--bg-card)]" />
+                  <div className="h-4 w-60 max-w-full rounded bg-[var(--bg-card)]" />
+                </div>
+              </div>
+              <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+                {[...Array(3)].map((_, i) => (
+                  <div key={i} className="py-4 flex items-center gap-5">
+                    <div className="h-3 w-20 rounded bg-[var(--bg-card)]" />
+                    <div className="h-4 w-40 rounded bg-[var(--bg-card)]" />
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="h-4 w-44 rounded bg-[var(--bg-card)] animate-pulse" />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-6 h-[260px] rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] animate-pulse" />
-            <div className="hidden lg:block lg:col-span-6 lg:w-[95%] lg:ml-auto h-[260px] rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] animate-pulse" />
+            <div className="lg:col-span-7 h-[385px] rounded-2xl bg-[var(--bg-card)] border border-[var(--border)] animate-pulse" />
           </div>
         </section>
 

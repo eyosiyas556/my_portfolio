@@ -1,7 +1,10 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { Manrope } from 'next/font/google';
 import { FaGithub } from 'react-icons/fa';
+
+const manrope = Manrope({ subsets: ['latin'] });
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import type { ContributionDay, GitHubContributionsData } from '@/lib/github';
 
@@ -10,11 +13,11 @@ interface GitHubContributionsProps {
 }
 
 const MONO_LEVELS: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: 'bg-[#e6e8ea] dark:bg-[#232625]',
-  1: 'bg-[#c5c9ce] dark:bg-[#3f4442]',
-  2: 'bg-[#9499a0] dark:bg-[#6d7471]',
-  3: 'bg-[#52565c] dark:bg-[#b5bab8]',
-  4: 'bg-[#18191b] dark:bg-[#f4f4f5]',
+  0: 'bg-[#EEF2F7] dark:bg-[#1C2538]',
+  1: 'bg-[#C7D6FE] dark:bg-[#1E3061]',
+  2: 'bg-[#8FA8FD] dark:bg-[#254194]',
+  3: 'bg-[#5B7CFA] dark:bg-[#3B63EB]',
+  4: 'bg-[#2B54E8] dark:bg-[#7C96FF]',
 };
 
 const WEEKDAY_ROWS: Record<number, string> = {
@@ -70,7 +73,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
       {/* Top Section Header */}
       <div className="flex items-baseline justify-between gap-4 px-0.5">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
+          <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
             Continuous <span className="text-[#2B54E8] dark:text-[#7C96FF]">activity</span>
           </h2>
           <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
@@ -103,7 +106,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
             </a>
 
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[var(--bg)] border border-[var(--border)] text-[var(--text-muted)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4f7a28] dark:bg-[#84cc16] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2B54E8] dark:bg-[#7C96FF] animate-pulse" />
               Live
             </span>
           </div>
@@ -126,7 +129,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
             <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text)]">
               {data.isFallback ? '—' : data.totalContributions.toLocaleString()}
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">Contributions</p>
+            <p className="text-xs font-medium text-[#2B54E8] dark:text-[#7C96FF] mt-1">Contributions</p>
           </div>
 
           <div className="sm:px-5">
@@ -134,7 +137,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
               {data.isFallback ? '—' : data.currentStreak}
               <span className="text-base sm:text-lg font-normal text-[var(--text-muted)] ml-0.5">d</span>
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">Current streak</p>
+            <p className="text-xs font-medium text-[#2B54E8] dark:text-[#7C96FF] mt-1">Current streak</p>
           </div>
 
           <div className="sm:px-5">
@@ -142,7 +145,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
               {data.isFallback ? '—' : data.longestStreak}
               <span className="text-base sm:text-lg font-normal text-[var(--text-muted)] ml-0.5">d</span>
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">Longest streak</p>
+            <p className="text-xs font-medium text-[#2B54E8] dark:text-[#7C96FF] mt-1">Longest streak</p>
           </div>
 
           <div className="sm:pl-5">
@@ -150,7 +153,7 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
               {data.isFallback ? '—' : data.activeDays}
               <span className="text-base sm:text-lg font-normal text-[var(--text-muted)] ml-0.5">d</span>
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">Days with commits</p>
+            <p className="text-xs font-medium text-[#2B54E8] dark:text-[#7C96FF] mt-1">Days with commits</p>
           </div>
         </div>
 
@@ -194,8 +197,8 @@ export default function GitHubContributions({ data: initialData }: GitHubContrib
                             onClick={() => setActiveDay(day)}
                             aria-label={`${day.count} contributions on ${day.formattedDate}`}
                             className={`aspect-square w-full rounded-[3px] transition-all duration-150 cursor-pointer ${MONO_LEVELS[day.level]} ${isSelected
-                              ? 'ring-[1.5px] ring-[#111111] dark:ring-[#f4f4f5] ring-offset-1 ring-offset-[var(--bg-card)] scale-110 z-10'
-                              : 'hover:ring-1 hover:ring-[var(--text-muted)]'
+                              ? 'ring-[1.5px] ring-[#2B54E8] dark:ring-[#7C96FF] ring-offset-1 ring-offset-[var(--bg-card)] scale-110 z-10'
+                              : 'hover:ring-1 hover:ring-[#5B7CFA]'
                               }`}
                           />
                         );

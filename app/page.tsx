@@ -10,7 +10,6 @@ import ExperienceItem from '@/components/ExperienceItem';
 import ProjectsSection from '@/components/ProjectsSection';
 import TestimonialItem from '@/components/TestimonialItem';
 import Navbar from '@/components/Navbar';
-import MapEmbed from '@/components/MapEmbed';
 import CopyEmail from '@/components/CopyEmail';
 import RevealOnScroll from '@/components/RevealOnScroll';
 import LiveReload from '@/components/LiveReload';
@@ -18,7 +17,7 @@ import SkillsSection from '@/components/SkillsSection';
 import GitHubContributions from '@/components/GitHubContributions';
 import { fetchGitHubContributions } from '@/lib/github';
 import { FaGithub } from 'react-icons/fa';
-import { Mail, MapPin, Briefcase } from 'lucide-react';
+import { Briefcase, ArrowUpRight } from 'lucide-react';
 
 async function safeQuery<T>(queryFn: () => Promise<T>, fallback: T, retries = 2): Promise<T> {
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -67,10 +66,15 @@ export default async function Home() {
 
   const githubContributions = await fetchGitHubContributions(safeProfile.github_url);
 
-  const renderSocialRow = (variant: 'mobile' | 'desktop') => {
+  const renderSocialRow = (variant: 'mobile' | 'desktop' | 'contact') => {
     const tgGradId = `${variant}-hero-tg-grad`;
     const igGradId = `${variant}-hero-ig-grad`;
-    const iconSize = variant === 'desktop' ? 'w-10 h-10' : 'w-[30px] h-[30px]';
+    const iconSize =
+      variant === 'desktop'
+        ? 'w-10 h-10'
+        : variant === 'contact'
+          ? 'w-6 h-6'
+          : 'w-[30px] h-[30px]';
 
     const items = [
       {
@@ -139,13 +143,17 @@ export default async function Home() {
     return (
       <div
         className={`flex items-center ${
-          variant === 'desktop' ? 'w-auto justify-start gap-3.5' : 'w-full justify-between gap-3'
+          variant === 'desktop'
+            ? 'w-auto justify-start gap-3.5'
+            : variant === 'contact'
+              ? 'w-auto justify-start gap-3'
+              : 'w-full justify-between gap-3'
         }`}
       >
         {items.map((item) => (
           <div
             key={item.label}
-            className={`relative group/social ${variant === 'desktop' ? 'flex-none' : 'flex-1'}`}
+            className={`relative group/social ${variant === 'mobile' ? 'flex-1' : 'flex-none'}`}
           >
             <span
               aria-hidden="true"
@@ -159,7 +167,11 @@ export default async function Home() {
               rel="noopener noreferrer"
               aria-label={item.label}
               className={`${
-                variant === 'desktop' ? 'w-11 h-11' : 'w-full h-[48px]'
+                variant === 'desktop'
+                  ? 'w-11 h-11'
+                  : variant === 'contact'
+                    ? 'w-7 h-7'
+                    : 'w-full h-[48px]'
               } rounded-xl flex items-center justify-center transition-all duration-300 ease-out group-hover/social:-translate-y-1 group-hover/social:scale-110`}
             >
               <span className="transition-transform duration-300 group-hover/social:rotate-6">
@@ -275,7 +287,7 @@ export default async function Home() {
         <RevealOnScroll>
           <section id="experience" className="scroll-mt-28 space-y-6 sm:space-y-8">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
+              <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
                 Experience <span className="text-[#2B54E8] dark:text-[#7C96FF]">&amp; Education</span>
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Academic milestones, internships &amp; engineering journey</p>
@@ -312,7 +324,7 @@ export default async function Home() {
         <RevealOnScroll>
           <section id="projects" className="scroll-mt-28 space-y-6 sm:space-y-8">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
+              <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
                 Things <span className="text-[#2B54E8] dark:text-[#7C96FF]">I&rsquo;ve Built</span>
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">High-performance enterprise systems &amp; web applications</p>
@@ -339,7 +351,7 @@ export default async function Home() {
           <RevealOnScroll>
             <section id="testimonials" className="scroll-mt-28 space-y-6 sm:space-y-8">
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
+                <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
                   Recommendations <span className="text-[#2B54E8] dark:text-[#7C96FF]">&amp; Testimonials</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Endorsements from mentors and colleagues</p>
@@ -360,84 +372,67 @@ export default async function Home() {
           </RevealOnScroll>
         )}
 
-        {/* ── Contact & Map (Map Hidden on Mobile, Visible on Desktop) ── */}
+        {/* ── Contact (Map Removed, Clean Editorial 2-Column Split) ── */}
         <RevealOnScroll className="mt-5! sm:mt-8!">
-          <section id="contact" className="scroll-mt-28 space-y-6 sm:space-y-8 pt-5 sm:pt-6">
-            <div className="flex items-end justify-between flex-wrap gap-4">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#16233B] dark:text-[#f4f6fb]">
-                  Get In <span className="text-[#2B54E8] dark:text-[#7C96FF]">Touch</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">Available for opportunities. Let&apos;s build something exceptional together.</p>
-              </div>
+          <section id="contact" className="scroll-mt-28 pt-5 sm:pt-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-              <p className="text-xs sm:text-sm font-normal text-[var(--text-muted)]">
-                {safeContact.availability_status || 'Available for Opportunities'}
-              </p>
-            </div>
+              {/* Left: Simple availability text, heading, subtitle & 3-row contact list */}
+              <div className="lg:col-span-5 space-y-6 text-left">
+                <div className="space-y-4">
+                  <p className="text-xs sm:text-sm font-medium text-[var(--text-muted)] dark:text-white/75">
+                    {safeContact.availability_status || 'Available for opportunities'}
+                  </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                  <h2 className={`${manrope.className} text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight text-[#16233B] dark:text-[#f4f6fb]`}>
+                    Get in <span className="text-[#2B54E8] dark:text-[#7C96FF]">touch</span>
+                  </h2>
 
-              {/* Left: Contact Form Card */}
-              <div className="lg:col-span-6 rounded-2xl p-5 sm:p-6 space-y-4 flex flex-col justify-between transition-colors duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40">
-                <div>
-                  <h3 className="text-base font-bold mb-0.5 text-[#16233B] dark:text-[#f4f6fb]">Send a Message</h3>
-                  <p className="text-xs text-[var(--text-muted)]">Have a project in mind or want to collaborate? Drop me a note below.</p>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-sm">
+                    Have a project in mind or want to collaborate? Let&apos;s build something exceptional together.
+                  </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div className="flex items-center gap-3 p-2.5 rounded-xl border bg-white dark:bg-[var(--bg)] border-[var(--border)] group hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40 transition-colors">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[#EEF2FF] dark:bg-[#2B54E8]/15 text-[#2B54E8] dark:text-[#9FB4FF] group-hover:scale-105 transition-transform">
-                      <Mail className="w-4 h-4 stroke-[2]" />
-                    </div>
-                    <div className="truncate flex-1 min-w-0">
-                      <p className="text-[9px] uppercase font-mono text-[var(--text-faint)] font-bold tracking-wider">Email</p>
-                      <a href={`mailto:${safeContact.email}`} className="text-xs font-semibold truncate block transition text-[var(--text)] hover:text-[#2B54E8] dark:hover:text-[#7C96FF]">
+                <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
+                  <div className="py-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+                        Email
+                      </span>
+                      <a
+                        href={`mailto:${safeContact.email}`}
+                        className="text-xs sm:text-sm font-bold text-[#16233B] dark:text-[#f4f6fb] hover:text-[#2B54E8] dark:hover:text-[#7C96FF] transition-colors truncate"
+                      >
                         {safeContact.email}
                       </a>
                     </div>
                     <CopyEmail email={safeContact.email} />
                   </div>
 
-                  <div className="flex items-center gap-3 p-2.5 rounded-xl border bg-white dark:bg-[var(--bg)] border-[var(--border)] group hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40 transition-colors">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[#EEF2FF] dark:bg-[#2B54E8]/15 text-[#2B54E8] dark:text-[#9FB4FF] group-hover:scale-105 transition-transform">
-                      <MapPin className="w-4 h-4 stroke-[2]" />
-                    </div>
-                    <div className="truncate flex-1 min-w-0">
-                      <p className="text-[9px] uppercase font-mono text-[var(--text-faint)] font-bold tracking-wider">Location</p>
-                      <p className="text-xs font-semibold text-[var(--text)] truncate">{safeContact.location}</p>
-                    </div>
+                  <div className="py-4 flex items-center gap-4">
+                    <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+                      Location
+                    </span>
+                    <span className="text-sm font-bold text-[#16233B] dark:text-[#f4f6fb] truncate">
+                      {safeContact.location}
+                    </span>
                   </div>
-                </div>
 
-                <div className="pt-2 border-t border-[var(--border)]">
-                  <ContactForm />
+                  <div className="py-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-faint)]">
+                        Elsewhere
+                      </span>
+                      {renderSocialRow('contact')}
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-[#2B54E8] dark:text-[#7C96FF] shrink-0" />
+                  </div>
                 </div>
               </div>
 
-              {/* Right: Map Embed Component (Hidden on mobile) */}
-              <div className="hidden lg:flex lg:col-span-6 lg:w-[95%] lg:ml-auto relative rounded-2xl overflow-hidden border transition-colors duration-200 group min-h-[240px] sm:min-h-[260px] border-[var(--border)] hover:border-[#2B54E8]/35 dark:hover:border-[#5B7CFA]/40 bg-[var(--bg-card)] flex-col justify-between">
-                <MapEmbed location={safeContact.location} />
-
-                <div className="relative z-10 p-3 sm:p-4 pointer-events-none flex justify-between items-start">
-                  <div className="bg-[var(--bg-card)]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[var(--border)] shadow-md flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#222222] dark:text-[#f4f4f5] shrink-0" />
-                    <div>
-                      <h3 className="text-xs font-bold text-[var(--text)]">Based In</h3>
-                      <p className="text-[10px] text-[var(--text-muted)]">{safeContact.location}</p>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-xl backdrop-blur-md text-[10px] font-mono font-semibold text-[#222222] dark:text-[#f4f4f5] bg-[var(--bg-card)]/90 border border-[var(--border)] shadow-md">
-                    Ethiopia
-                  </span>
-                </div>
-
-                <div className="relative z-10 p-3 sm:p-4 pointer-events-none mt-auto">
-                  <div className="inline-flex backdrop-blur-md items-center gap-2 shadow-md px-3 py-1.5 rounded-xl bg-[var(--bg-card)]/90 border border-[var(--border)]">
-                    <span className="w-2 h-2 rounded-full bg-[#222222] dark:bg-[#f4f4f5] animate-pulse"></span>
-                    <span className="text-[10px] sm:text-[11px] font-mono font-semibold text-[var(--text)]">ASTU Region — Open for Roles</span>
-                  </div>
-                </div>
+              {/* Right: Taller Soft Rounded Form Card (+20% height) */}
+              <div className="lg:col-span-7 rounded-2xl p-6 sm:p-8 min-h-[385px] flex flex-col justify-center bg-[var(--bg-card)] border border-[var(--border)]">
+                <ContactForm />
               </div>
 
             </div>

@@ -2,7 +2,12 @@
 
 import { useState } from 'react';
 
-export default function CopyEmail({ email }: { email: string }) {
+interface CopyEmailProps {
+  email: string;
+  variant?: 'icon' | 'text';
+}
+
+export default function CopyEmail({ email, variant = 'icon' }: CopyEmailProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -10,6 +15,19 @@ export default function CopyEmail({ email }: { email: string }) {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  if (variant === 'text') {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label="Copy email address"
+        className="shrink-0 text-xs sm:text-sm font-semibold text-[#2B54E8] dark:text-[#7C96FF] hover:opacity-75 transition-opacity cursor-pointer"
+      >
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+    );
+  }
 
   return (
     <button
