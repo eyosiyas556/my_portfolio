@@ -19,6 +19,19 @@ const CLOCKWISE_SLOTS: ReadonlyArray<{ col: number; row: number }> = [
   { col: 0, row: 1 },
 ];
 
+const DEFAULT_CORE_SKILL_NAMES = new Set([
+  'tailwind css',
+  'javascript',
+  'next.js',
+  'react',
+  'typescript',
+  'express.js',
+  'node.js',
+  'postgresql',
+  'prisma orm',
+  'git & github',
+]);
+
 export interface SkillItem {
   id?: number | string;
   name: string;
@@ -142,7 +155,7 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
     hasEntered &&
     !hasFinished &&
     activeTab === 'all' &&
-    skills.length === 10 &&
+    skills.length >= 10 &&
     !isPaused &&
     !prefersReducedMotion;
 
@@ -283,9 +296,18 @@ export default function SkillsSection({ skills = [] }: SkillsSectionProps) {
   const validActiveTab = tabs.some((t) => t.key === activeTab) ? activeTab : 'all';
   const activeTabInfo = tabs.find((t) => t.key === validActiveTab) ?? tabs[0];
 
+  const allOrderedSkills = categoryList.flatMap((c) => c.items);
+  const coreShowcaseSkills = allOrderedSkills.filter((s) =>
+    DEFAULT_CORE_SKILL_NAMES.has(s.name.trim().toLowerCase())
+  );
+  const otherSkills = allOrderedSkills.filter(
+    (s) => !DEFAULT_CORE_SKILL_NAMES.has(s.name.trim().toLowerCase())
+  );
+  const defaultShowcaseSkills = [...coreShowcaseSkills, ...otherSkills].slice(0, 10);
+
   const desktopSkills =
     validActiveTab === 'all'
-      ? categoryList.flatMap((c) => c.items)
+      ? defaultShowcaseSkills
       : categoryList.find((c) => c.key === validActiveTab)?.items ?? [];
 
   return (
