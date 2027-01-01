@@ -2,6 +2,19 @@
 
 import React, { useState, useMemo } from 'react';
 import { SkillCard, getTechBadge } from './SkillBadge';
+import {
+  EditPencil,
+  Trash,
+  Search,
+  Plus,
+  Check,
+  Xmark,
+  CheckCircle,
+  WarningCircle,
+  ArrowLeft,
+  Hourglass,
+  Code,
+} from 'iconoir-react';
 
 export interface SkillItem {
   id: number;
@@ -309,11 +322,12 @@ export default function SkillControlCenter({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6">
         <div>
           <div className="flex items-center gap-2.5">
+            <Code className="w-5 h-5 text-[var(--text-muted)]" />
             <h2 className="text-xl sm:text-2xl font-black text-[var(--text)] tracking-tight">
               Skill Control Center
             </h2>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <CheckCircle className="w-3.5 h-3.5" />
               Live Dynamic Control
             </span>
           </div>
@@ -341,35 +355,35 @@ export default function SkillControlCenter({
 
       {/* ── Status Alerts ────────────────────────────────────────────── */}
       {status.success && (
-        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-medium animate-fadeIn">
+        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-medium">
           <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 shrink-0 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            </svg>
+            <CheckCircle className="w-4 h-4 shrink-0 text-emerald-500" />
             <span>{status.success}</span>
           </div>
           <button
+            type="button"
             onClick={() => setStatus((prev) => ({ ...prev, success: '' }))}
+            aria-label="Dismiss success message"
             className="text-xs hover:opacity-75 p-1"
           >
-            ✕
+            <Xmark className="w-4 h-4" />
           </button>
         </div>
       )}
 
       {status.error && (
-        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs sm:text-sm font-medium animate-fadeIn">
+        <div className="flex items-center justify-between p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs sm:text-sm font-medium">
           <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 shrink-0 text-rose-500" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-            </svg>
+            <WarningCircle className="w-4 h-4 shrink-0 text-rose-500" />
             <span>{status.error}</span>
           </div>
           <button
+            type="button"
             onClick={() => setStatus((prev) => ({ ...prev, error: '' }))}
+            aria-label="Dismiss error message"
             className="text-xs hover:opacity-75 p-1"
           >
-            ✕
+            <Xmark className="w-4 h-4" />
           </button>
         </div>
       )}
@@ -389,9 +403,9 @@ export default function SkillControlCenter({
                 key={p.name}
                 type="button"
                 onClick={() => handleApplyPreset(p)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-[var(--bg)] border border-[var(--border)] hover:border-[#222222] dark:hover:border-[#f4f4f5] text-[var(--text)] transition-all hover:scale-105"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-[var(--bg)] border border-[var(--border)] hover:border-[#222222] dark:hover:border-[#f4f4f5] text-[var(--text)] transition-colors"
               >
-                <span>+</span>
+                <Plus className="w-3.5 h-3.5" />
                 <span>{p.name}</span>
                 <span className="text-[10px] text-[var(--text-muted)] font-normal">({p.category})</span>
               </button>
@@ -404,7 +418,11 @@ export default function SkillControlCenter({
       <form onSubmit={handleSubmit} className="bg-[var(--bg)] border border-[var(--border)] p-5 sm:p-6 rounded-2xl space-y-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${editingSkillId ? 'bg-amber-500 animate-ping' : 'bg-emerald-500'}`} />
+            {editingSkillId ? (
+              <EditPencil className="w-4 h-4 text-amber-500" />
+            ) : (
+              <Plus className="w-4 h-4 text-emerald-500" />
+            )}
             <h3 className="text-sm sm:text-base font-bold text-[var(--text)]">
               {editingSkillId ? (
                 <span>
@@ -419,8 +437,9 @@ export default function SkillControlCenter({
             <button
               type="button"
               onClick={handleCancelEdit}
-              className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] transition"
+              className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
             >
+              <Xmark className="w-3.5 h-3.5" />
               Cancel Edit
             </button>
           )}
@@ -457,9 +476,19 @@ export default function SkillControlCenter({
                       setIsCustomCategory(!isCustomCategory);
                       if (!isCustomCategory) setFormCustomCategory('');
                     }}
-                    className="text-[11px] font-bold text-[#222222] dark:text-[#f4f4f5] underline hover:opacity-80"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#222222] dark:text-[#f4f4f5] underline hover:opacity-80"
                   >
-                    {isCustomCategory ? '← Choose Existing' : '+ Custom Category'}
+                    {isCustomCategory ? (
+                      <>
+                        <ArrowLeft className="w-3 h-3" />
+                        Choose Existing
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="w-3 h-3" />
+                        Custom Category
+                      </>
+                    )}
                   </button>
                 </div>
 
@@ -557,7 +586,7 @@ export default function SkillControlCenter({
           <button
             type="submit"
             disabled={status.loading}
-            className={`flex-1 py-3 px-5 rounded-xl font-bold text-sm transition-all duration-200 shadow-md disabled:opacity-50 flex items-center justify-center gap-2 ${
+            className={`flex-1 py-3 px-5 rounded-xl font-bold text-sm transition-colors duration-200 shadow-md disabled:opacity-50 flex items-center justify-center gap-2 ${
               editingSkillId
                 ? 'bg-amber-500 text-black hover:bg-amber-400'
                 : 'bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white'
@@ -565,14 +594,19 @@ export default function SkillControlCenter({
           >
             {status.loading ? (
               <>
-                <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
-                </svg>
+                <Hourglass className="w-4 h-4" />
                 <span>{editingSkillId ? 'Saving Changes...' : 'Publishing Skill...'}</span>
               </>
+            ) : editingSkillId ? (
+              <>
+                <Check className="w-4 h-4" />
+                <span>Update Skill Changes</span>
+              </>
             ) : (
-              <span>{editingSkillId ? '✓ Update Skill Changes' : '+ Save & Publish Skill'}</span>
+              <>
+                <Plus className="w-4 h-4" />
+                <span>Save & Publish Skill</span>
+              </>
             )}
           </button>
 
@@ -595,21 +629,23 @@ export default function SkillControlCenter({
           {/* Search Input */}
           <div className="relative flex-1">
             <span className="absolute inset-y-0 left-3 flex items-center pointer-events-none text-[var(--text-muted)]">
-              🔍
+              <Search className="w-4 h-4" />
             </span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skills by name or category..."
-              className="w-full bg-[var(--bg)] border border-[var(--border)] rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#222222] dark:focus:border-[#f4f4f5] transition"
+              className="w-full bg-[var(--bg)] border border-[var(--border)] rounded-xl pl-9 pr-9 py-2 text-xs sm:text-sm text-[var(--text)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#222222] dark:focus:border-[#f4f4f5] transition"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-3 flex items-center text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
+                aria-label="Clear search"
+                className="absolute inset-y-0 right-3 flex items-center text-[var(--text-muted)] hover:text-[var(--text)]"
               >
-                ✕
+                <Xmark className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
@@ -699,18 +735,20 @@ export default function SkillControlCenter({
                         type="button"
                         onClick={() => handleStartEdit(skill)}
                         title="Edit Skill"
-                        className="p-1.5 rounded-lg text-xs font-bold bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition"
+                        aria-label={`Edit ${skill.name}`}
+                        className="p-1.5 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text)] hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition-colors"
                       >
-                        ✏️
+                        <EditPencil className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(skill.id, skill.name)}
                         disabled={isDeleting}
                         title="Delete Skill"
-                        className="p-1.5 rounded-lg text-xs font-bold bg-rose-500/10 border border-rose-500/30 text-rose-500 hover:bg-rose-500 hover:text-white transition disabled:opacity-50"
+                        aria-label={`Delete ${skill.name}`}
+                        className="p-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors disabled:opacity-50"
                       >
-                        {isDeleting ? '⏳' : '🗑️'}
+                        {isDeleting ? <Hourglass className="w-3.5 h-3.5" /> : <Trash className="w-3.5 h-3.5" />}
                       </button>
                     </div>
                   </div>

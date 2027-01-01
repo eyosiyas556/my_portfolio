@@ -4,6 +4,21 @@ import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import ThemeToggle from '@/components/ThemeToggle';
 import SkillControlCenter from '@/components/SkillControlCenter';
+import {
+  EditPencil,
+  Trash,
+  Lock,
+  User,
+  Suitcase,
+  Folder,
+  ChatBubble,
+  Mail,
+  MessageText,
+  FloppyDisk,
+  Plus,
+  Xmark,
+  Upload,
+} from 'iconoir-react';
 
 export default function AdminDashboard() {
   const [password, setPassword] = useState('');
@@ -500,7 +515,10 @@ export default function AdminDashboard() {
           <ThemeToggle />
         </div>
         <form onSubmit={handleLogin} className="bg-[var(--bg-card)] border border-[var(--border)] p-8 rounded-2xl w-full max-w-sm space-y-4 shadow-md dark:shadow-none">
-          <h1 className="text-xl font-extrabold text-[#222222] dark:text-[#f4f4f5]">Portfolio Admin Login</h1>
+          <h1 className="text-xl font-extrabold text-[#222222] dark:text-[#f4f4f5] flex items-center gap-2">
+            <Lock className="w-5 h-5" />
+            Portfolio Admin Login
+          </h1>
           <p className="text-xs text-[var(--text-muted)]">Enter your admin password to manage your portfolio.</p>
           {error && <p className="text-xs text-rose-500">{error}</p>}
           <input 
@@ -511,7 +529,8 @@ export default function AdminDashboard() {
             className="w-full bg-[var(--bg)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:outline-none focus:border-[#222222] dark:focus:border-[#f4f4f5] transition"
             required
           />
-          <button type="submit" className="w-full py-2.5 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-all duration-300 shadow-md dark:shadow-none">
+          <button type="submit" className="w-full py-2.5 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-colors duration-200 shadow-md dark:shadow-none flex items-center justify-center gap-2">
+            <Lock className="w-4 h-4" />
             Access Dashboard
           </button>
         </form>
@@ -534,7 +553,10 @@ export default function AdminDashboard() {
 
         {/* 1. Profile & Socials Management Form (About) */}
         <form id="about" onSubmit={handleUpdateProfile} className="scroll-mt-28 bg-[var(--bg-card)] border border-[var(--border)] p-6 sm:p-8 rounded-2xl space-y-4 shadow-md dark:shadow-none">
-          <h2 className="text-lg font-bold text-[var(--text)]">Manage Profile & Social Links</h2>
+          <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+            <User className="w-5 h-5 text-[var(--text-muted)]" />
+            Manage Profile & Social Links
+          </h2>
           
           {profileStatus.success && <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs">{profileStatus.success}</div>}
           {profileStatus.error && <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs">{profileStatus.error}</div>}
@@ -591,7 +613,12 @@ export default function AdminDashboard() {
                   disabled={uploading}
                   className="w-full text-xs text-[var(--text-muted)] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#222222] file:text-white dark:file:bg-[#f4f4f5] dark:file:text-[#1d1f1e] file:transition-all hover:file:opacity-90 cursor-pointer disabled:opacity-50"
                 />
-                {uploading && <p className="text-xs text-[var(--text-muted)] animate-pulse mt-1">Uploading image...</p>}
+                {uploading && (
+                  <p className="text-xs text-[var(--text-muted)] mt-1 flex items-center gap-1.5">
+                    <Upload className="w-3.5 h-3.5" />
+                    Uploading image...
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -638,8 +665,9 @@ export default function AdminDashboard() {
           <button 
             type="submit" 
             disabled={profileStatus.loading}
-            className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-all duration-300 shadow-md dark:shadow-none disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-colors duration-200 shadow-md dark:shadow-none disabled:opacity-50 flex items-center justify-center gap-2"
           >
+            <FloppyDisk className="w-4 h-4" />
             {profileStatus.loading ? 'Updating Profile...' : 'Save Profile Changes'}
           </button>
         </form>
@@ -647,11 +675,13 @@ export default function AdminDashboard() {
         {/* 2. Manage Experience & Education Timeline (Add, Edit, Delete) */}
         <div id="experience" className="scroll-mt-28 bg-[var(--bg-card)] border border-[var(--border)] p-6 sm:p-8 rounded-2xl space-y-6 shadow-md dark:shadow-none">
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-bold text-[var(--text)]">
+            <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+              <Suitcase className="w-5 h-5 text-[var(--text-muted)]" />
               {editingExperienceId ? 'Edit Experience / Timeline' : 'Add Experience / Timeline'}
             </h2>
             {editingExperienceId && (
-              <button type="button" onClick={() => { setEditingExperienceId(null); setExpForm({ role: '', company: '', period: '', description: '', type: 'Education' }); }} className="text-xs text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] underline transition">
+              <button type="button" onClick={() => { setEditingExperienceId(null); setExpForm({ role: '', company: '', period: '', description: '', type: 'Education' }); }} className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] underline transition">
+                <Xmark className="w-3.5 h-3.5" />
                 Cancel Edit
               </button>
             )}
@@ -693,8 +723,9 @@ export default function AdminDashboard() {
               <textarea required rows={3} value={expForm.description} onChange={(e) => setExpForm({ ...expForm, description: e.target.value })} placeholder="Describe responsibilities and accomplishments..." className="w-full bg-[var(--bg)] border border-[var(--border)] rounded-xl px-3 py-2.5 text-sm text-[var(--text)] focus:outline-none focus:border-[#222222] dark:focus:border-[#f4f4f5] transition resize-none" />
             </div>
 
-            <button type="submit" disabled={expStatus.loading} className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-all duration-300 shadow-md dark:shadow-none disabled:opacity-50">
-              {expStatus.loading ? 'Saving...' : editingExperienceId ? 'Update Experience' : '+ Add Experience'}
+            <button type="submit" disabled={expStatus.loading} className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-colors duration-200 shadow-md dark:shadow-none disabled:opacity-50 flex items-center justify-center gap-2">
+              {editingExperienceId ? <FloppyDisk className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+              {expStatus.loading ? 'Saving...' : editingExperienceId ? 'Update Experience' : 'Add Experience'}
             </button>
           </form>
 
@@ -711,8 +742,24 @@ export default function AdminDashboard() {
                       <p className="text-xs text-[var(--text-muted)] truncate max-w-md mt-0.5">{exp.description}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <button onClick={() => handleEditExperienceClick(exp)} className="px-3 py-1 rounded-lg bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] text-xs font-bold hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition">Edit</button>
-                      <button onClick={() => handleDeleteExperience(exp.id)} className="px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-bold hover:bg-rose-500 hover:text-white transition">Delete</button>
+                      <button
+                        type="button"
+                        onClick={() => handleEditExperienceClick(exp)}
+                        title="Edit experience"
+                        aria-label="Edit experience"
+                        className="p-2 rounded-lg bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition-colors"
+                      >
+                        <EditPencil className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteExperience(exp.id)}
+                        title="Delete experience"
+                        aria-label="Delete experience"
+                        className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors"
+                      >
+                        <Trash className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -726,7 +773,10 @@ export default function AdminDashboard() {
           {/* Add / Edit Project Form */}
           <form onSubmit={handleSaveProject} className="bg-[var(--bg-card)] border border-[var(--border)] p-6 sm:p-8 rounded-2xl space-y-4 shadow-md dark:shadow-none">
             <div className="flex justify-between items-center">
-              <h2 className="text-lg font-bold text-[var(--text)]">{editingProjectId ? 'Edit Project' : 'Add New Project'}</h2>
+              <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+                <Folder className="w-5 h-5 text-[var(--text-muted)]" />
+                {editingProjectId ? 'Edit Project' : 'Add New Project'}
+              </h2>
               {editingProjectId && (
                 <button 
                   type="button" 
@@ -734,8 +784,9 @@ export default function AdminDashboard() {
                     setEditingProjectId(null); 
                     setForm({ title: '', slug: '', description: '', tech_stack: '', github_url: '', live_url: '', image_url: '' }); 
                   }} 
-                  className="text-xs text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] underline transition"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] underline transition"
                 >
+                  <Xmark className="w-3.5 h-3.5" />
                   Cancel Edit
                 </button>
               )}
@@ -812,7 +863,12 @@ export default function AdminDashboard() {
                     disabled={projectUploading}
                     className="w-full text-xs text-[var(--text-muted)] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#222222] file:text-white dark:file:bg-[#f4f4f5] dark:file:text-[#1d1f1e] file:transition-all hover:file:opacity-90 cursor-pointer disabled:opacity-50"
                   />
-                  {projectUploading && <p className="text-xs text-[var(--text-muted)] animate-pulse mt-1">Uploading image locally...</p>}
+                  {projectUploading && (
+                    <p className="text-xs text-[var(--text-muted)] mt-1 flex items-center gap-1.5">
+                      <Upload className="w-3.5 h-3.5" />
+                      Uploading image locally...
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -843,8 +899,9 @@ export default function AdminDashboard() {
             <button 
               type="submit" 
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-all duration-300 shadow-md dark:shadow-none disabled:opacity-50"
+              className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-colors duration-200 shadow-md dark:shadow-none disabled:opacity-50 flex items-center justify-center gap-2"
             >
+              {editingProjectId ? <FloppyDisk className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               {loading ? 'Saving Project...' : editingProjectId ? 'Update Project' : 'Add Project to Database'}
             </button>
           </form>
@@ -864,16 +921,22 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex items-center gap-2">
                       <button 
+                        type="button"
                         onClick={() => handleEditProjectClick(proj)} 
-                        className="px-3 py-1 rounded-lg bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] text-xs font-bold hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition"
+                        title="Edit project"
+                        aria-label="Edit project"
+                        className="p-2 rounded-lg bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition-colors"
                       >
-                        Edit
+                        <EditPencil className="w-4 h-4" />
                       </button>
                       <button 
+                        type="button"
                         onClick={() => handleDeleteProject(proj.id)} 
-                        className="px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-bold hover:bg-rose-500 hover:text-white transition"
+                        title="Delete project"
+                        aria-label="Delete project"
+                        className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors"
                       >
-                        Delete
+                        <Trash className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -896,7 +959,8 @@ export default function AdminDashboard() {
         {/* 5. Manage Recommendations / Testimonials (With Local Avatar Upload & Edit Option) */}
         <div id="testimonials" className="scroll-mt-28 bg-[var(--bg-card)] border border-[var(--border)] p-6 sm:p-8 rounded-2xl space-y-6 shadow-md dark:shadow-none">
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-bold text-[var(--text)]">
+            <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+              <ChatBubble className="w-5 h-5 text-[var(--text-muted)]" />
               {editingTestimonialId ? 'Edit Recommendation' : 'Manage Recommendations & Testimonials'}
             </h2>
             {editingTestimonialId && (
@@ -906,8 +970,9 @@ export default function AdminDashboard() {
                   setEditingTestimonialId(null); 
                   setTestimonialForm({ quote: '', author: '', role: '', avatar: '' }); 
                 }} 
-                className="text-xs text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] underline transition"
+                className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[#222222] dark:hover:text-[#f4f4f5] underline transition"
               >
+                <Xmark className="w-3.5 h-3.5" />
                 Cancel Edit
               </button>
             )}
@@ -941,13 +1006,19 @@ export default function AdminDashboard() {
                 )}
                 <div className="flex-1">
                   <input type="file" accept="image/*" onChange={handleTestimonialAvatarUpload} disabled={testimonialUploading} className="w-full text-xs text-[var(--text-muted)] file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#222222] file:text-white dark:file:bg-[#f4f4f5] dark:file:text-[#1d1f1e] file:transition-all hover:file:opacity-90 cursor-pointer disabled:opacity-50" />
-                  {testimonialUploading && <p className="text-xs text-[var(--text-muted)] animate-pulse mt-1">Uploading avatar...</p>}
+                  {testimonialUploading && (
+                    <p className="text-xs text-[var(--text-muted)] mt-1 flex items-center gap-1.5">
+                      <Upload className="w-3.5 h-3.5" />
+                      Uploading avatar...
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
 
-            <button type="submit" disabled={testimonialStatus.loading} className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-all duration-300 shadow-md dark:shadow-none disabled:opacity-50">
-              {testimonialStatus.loading ? 'Saving...' : editingTestimonialId ? 'Update Recommendation' : '+ Add Recommendation'}
+            <button type="submit" disabled={testimonialStatus.loading} className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-colors duration-200 shadow-md dark:shadow-none disabled:opacity-50 flex items-center justify-center gap-2">
+              {editingTestimonialId ? <FloppyDisk className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+              {testimonialStatus.loading ? 'Saving...' : editingTestimonialId ? 'Update Recommendation' : 'Add Recommendation'}
             </button>
           </form>
 
@@ -974,16 +1045,22 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <button 
+                        type="button"
                         onClick={() => handleEditTestimonialClick(t)} 
-                        className="px-3 py-1 rounded-lg bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] text-xs font-bold hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition"
+                        title="Edit recommendation"
+                        aria-label="Edit recommendation"
+                        className="p-2 rounded-lg bg-[#222222]/5 border border-[#222222]/20 text-[#222222] dark:bg-[#f4f4f5]/10 dark:border-[#f4f4f5]/30 dark:text-[#f4f4f5] hover:bg-[#222222] hover:text-white dark:hover:bg-[#f4f4f5] dark:hover:text-[#1d1f1e] transition-colors"
                       >
-                        Edit
+                        <EditPencil className="w-4 h-4" />
                       </button>
                       <button 
+                        type="button"
                         onClick={() => handleDeleteTestimonial(t.id)} 
-                        className="px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-bold hover:bg-rose-500 hover:text-white transition"
+                        title="Delete recommendation"
+                        aria-label="Delete recommendation"
+                        className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors"
                       >
-                        Delete
+                        <Trash className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -995,7 +1072,10 @@ export default function AdminDashboard() {
 
         {/* 6. Manage Contact Info Form */}
         <form id="contact" onSubmit={handleUpdateContact} className="scroll-mt-28 bg-[var(--bg-card)] border border-[var(--border)] p-6 sm:p-8 rounded-2xl space-y-4 shadow-md dark:shadow-none">
-          <h2 className="text-lg font-bold text-[var(--text)]">Manage Contact Information & Availability</h2>
+          <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+            <Mail className="w-5 h-5 text-[var(--text-muted)]" />
+            Manage Contact Information & Availability
+          </h2>
           
           {contactStatus.success && <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs">{contactStatus.success}</div>}
           {contactStatus.error && <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs">{contactStatus.error}</div>}
@@ -1048,8 +1128,9 @@ export default function AdminDashboard() {
           <button 
             type="submit" 
             disabled={contactStatus.loading}
-            className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-all duration-300 shadow-md dark:shadow-none disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-[#222222] text-white hover:bg-black dark:bg-[#f4f4f5] dark:text-[#1d1f1e] dark:hover:bg-white font-bold text-sm transition-colors duration-200 shadow-md dark:shadow-none disabled:opacity-50 flex items-center justify-center gap-2"
           >
+            <FloppyDisk className="w-4 h-4" />
             {contactStatus.loading ? 'Updating Contact Info...' : 'Save Contact Details'}
           </button>
         </form>
@@ -1057,7 +1138,10 @@ export default function AdminDashboard() {
         {/* 7. Visitor Messages */}
         <div id="messages" className="scroll-mt-28 bg-[var(--bg-card)] border border-[var(--border)] p-6 sm:p-8 rounded-2xl space-y-4 shadow-md dark:shadow-none">
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-bold text-[var(--text)]">Visitor Messages</h2>
+            <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+              <MessageText className="w-5 h-5 text-[var(--text-muted)]" />
+              Visitor Messages
+            </h2>
             <span className="text-xs bg-[#222222]/5 text-[#222222] border border-[#222222]/20 dark:bg-[#f4f4f5]/10 dark:text-[#f4f4f5] dark:border-[#f4f4f5]/30 px-2.5 py-1 rounded-full font-mono font-semibold">
               {messages.length} message{messages.length !== 1 ? 's' : ''}
             </span>
@@ -1080,10 +1164,13 @@ export default function AdminDashboard() {
                       )}
                     </div>
                     <button
+                      type="button"
                       onClick={() => handleDeleteMessage(msg.id)}
-                      className="shrink-0 px-3 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-bold hover:bg-rose-500 hover:text-white transition"
+                      title="Delete message"
+                      aria-label="Delete message"
+                      className="shrink-0 p-2 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 hover:bg-rose-500 hover:text-white transition-colors"
                     >
-                      Delete
+                      <Trash className="w-4 h-4" />
                     </button>
                   </div>
                   <p className="text-sm text-[var(--text-muted)] leading-relaxed border-t border-[var(--border)] pt-2">{msg.message}</p>

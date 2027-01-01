@@ -11,12 +11,14 @@ interface TypewriterProps {
   fullName: string;
   title: string;
   variant?: 'default' | 'banner' | 'desktop';
+  asHeading?: boolean;
 }
 
 export default function TypewriterTitle({
   fullName,
   title,
   variant = 'default',
+  asHeading = true,
 }: TypewriterProps) {
   const nameParts = fullName.split(' ');
   const shortName = nameParts.length > 2 ? `${nameParts[0]} ${nameParts[1]}` : fullName;
@@ -52,16 +54,20 @@ export default function TypewriterTitle({
     return () => clearTimeout(timer);
   }, [text1, text2, step, line1, line2]);
 
+  const HeadingTag = asHeading ? 'h1' : 'p';
+
   if (variant === 'banner') {
     return (
       <div className={`${manrope.className} w-full flex flex-col items-center text-center justify-center space-y-1.5 select-none`}>
-        <h1 className="text-[clamp(30px,8.6vw,44px)] whitespace-nowrap font-extrabold tracking-tight leading-[1.08] text-[#16233B] dark:text-[#f4f6fb]">
-          <span>{text1}</span>
-          {step === 1 && <span className="animate-pulse text-[#16233B] dark:text-[#f4f6fb] font-extrabold ml-1">|</span>}
-        </h1>
+        <HeadingTag className="text-[clamp(30px,8.6vw,44px)] whitespace-nowrap font-extrabold tracking-tight leading-[1.08] text-[#16233B] dark:text-[#f4f6fb]">
+          <span className="sr-only">{line1}</span>
+          <span aria-hidden="true">{text1}</span>
+          {step === 1 && <span aria-hidden="true" className="animate-pulse text-[#16233B] dark:text-[#f4f6fb] font-extrabold ml-1">|</span>}
+        </HeadingTag>
         <p className="text-[15px] font-bold tracking-tight leading-snug text-[#2B54E8] dark:text-[#7C96FF] min-h-[1.4em]">
-          <span>{text2}</span>
-          {step === 2 && <span className="animate-pulse text-[#2B54E8] dark:text-[#7C96FF] font-bold ml-1">|</span>}
+          <span className="sr-only">{line2}</span>
+          <span aria-hidden="true">{text2}</span>
+          {step === 2 && <span aria-hidden="true" className="animate-pulse text-[#2B54E8] dark:text-[#7C96FF] font-bold ml-1">|</span>}
         </p>
       </div>
     );
@@ -70,13 +76,15 @@ export default function TypewriterTitle({
   if (variant === 'desktop') {
     return (
       <div className={`${manrope.className} w-full flex flex-col justify-start space-y-2.5 select-none`}>
-        <h1 className="text-5xl lg:text-[58px] whitespace-nowrap font-extrabold tracking-tight leading-[1.06] text-[#16233B] dark:text-[#f4f4f5]">
-          <span>{text1}</span>
-          {step === 1 && <span className="animate-pulse text-[#16233B] dark:text-[#f4f4f5] font-extrabold ml-1">|</span>}
-        </h1>
+        <HeadingTag className="text-5xl lg:text-[58px] whitespace-nowrap font-extrabold tracking-tight leading-[1.06] text-[#16233B] dark:text-[#f4f4f5]">
+          <span className="sr-only">{line1}</span>
+          <span aria-hidden="true">{text1}</span>
+          {step === 1 && <span aria-hidden="true" className="animate-pulse text-[#16233B] dark:text-[#f4f4f5] font-extrabold ml-1">|</span>}
+        </HeadingTag>
         <p className="text-xl lg:text-[26px] font-bold tracking-tight leading-snug text-[#2B54E8] dark:text-[#7C96FF] min-h-[1.35em]">
-          <span>{text2}</span>
-          {step === 2 && <span className="animate-pulse text-[#2B54E8] dark:text-[#7C96FF] font-bold ml-1">|</span>}
+          <span className="sr-only">{line2}</span>
+          <span aria-hidden="true">{text2}</span>
+          {step === 2 && <span aria-hidden="true" className="animate-pulse text-[#2B54E8] dark:text-[#7C96FF] font-bold ml-1">|</span>}
         </p>
       </div>
     );
@@ -88,15 +96,17 @@ export default function TypewriterTitle({
   return (
     <div className={`${manrope.className} w-full flex flex-col justify-start space-y-2 h-auto md:min-h-[124px] select-none`}>
       {/* Line 1: Name */}
-      <h1 className={`text-[clamp(28px,8.6vw,44px)] sm:text-6xl lg:text-[72px] whitespace-nowrap font-[630] md:font-bold tracking-tight leading-[1.08] text-[#111111] dark:text-[#f4f4f5] ${attractiveShadow}`}>
-        <span>{text1}</span>
-        {step === 1 && <span className="animate-pulse text-[#111111] dark:text-[#f4f4f5] font-[630] md:font-bold ml-1">|</span>}
-      </h1>
+      <HeadingTag className={`text-[clamp(28px,8.6vw,44px)] sm:text-6xl lg:text-[72px] whitespace-nowrap font-[630] md:font-bold tracking-tight leading-[1.08] text-[#111111] dark:text-[#f4f4f5] ${attractiveShadow}`}>
+        <span className="sr-only">{line1}</span>
+        <span aria-hidden="true">{text1}</span>
+        {step === 1 && <span aria-hidden="true" className="animate-pulse text-[#111111] dark:text-[#f4f4f5] font-[630] md:font-bold ml-1">|</span>}
+      </HeadingTag>
 
       {/* Line 2: Title */}
       <p className={`text-[13px] sm:text-[21px] lg:text-[24px] font-medium tracking-tight leading-snug text-[var(--text-muted)] ${attractiveShadow}`}>
-        <span>{text2}</span>
-        {step === 2 && <span className="animate-pulse text-[var(--text-muted)] font-medium ml-1">|</span>}
+        <span className="sr-only">{line2}</span>
+        <span aria-hidden="true">{text2}</span>
+        {step === 2 && <span aria-hidden="true" className="animate-pulse text-[var(--text-muted)] font-medium ml-1">|</span>}
       </p>
     </div>
   );

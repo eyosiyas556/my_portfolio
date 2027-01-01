@@ -211,6 +211,7 @@ export default async function Home() {
 
           <TypewriterTitle
             variant="banner"
+            asHeading={false}
             fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
             title={safeProfile.title || 'Full-Stack Developer'}
           />
@@ -243,6 +244,7 @@ export default async function Home() {
           <div className="min-w-0 flex flex-col items-start space-y-5 text-left">
             <TypewriterTitle
               variant="desktop"
+              asHeading={true}
               fullName={safeProfile.full_name || 'Eyosiyas Fisseha Birhanie'}
               title={safeProfile.title || 'Full-Stack Developer'}
             />

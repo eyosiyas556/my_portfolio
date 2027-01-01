@@ -3,8 +3,8 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Eyosiyas | Full-Stack Developer',
-  description: 'Software Engineering student at ASTU specializing in full-stack web development and backend architecture.',
+  title: 'Eyosiyas Fisseha | Full-Stack Developer',
+  description: 'Eyosiyas Fisseha is a Full-Stack Developer and Software Engineering student at ASTU who builds scalable, secure web applications and backend systems.',
   icons: {
     icon: [{ url: '/api/icon' }],
     shortcut: ['/api/icon'],
