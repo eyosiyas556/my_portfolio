@@ -5,6 +5,9 @@ import { ThemeProvider } from '@/components/ThemeProvider';
 export const metadata: Metadata = {
   title: 'Eyosiyas Fisseha | Full-Stack Developer',
   description: 'Eyosiyas Fisseha is a Full-Stack Developer and Software Engineering student at ASTU who builds scalable, secure web applications and backend systems.',
+  verification: {
+    google: 'Rv78yqg0KPztarbZq_4gLRsPnqEiLEytX2FKonKDlLc',
+  },
   icons: {
     icon: [{ url: '/api/icon' }],
     shortcut: ['/api/icon'],
