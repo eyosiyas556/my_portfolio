@@ -49,7 +49,7 @@ export default async function Home() {
   const safeProfile = {
     full_name: profile?.full_name ?? 'Eyosiyas Fisseha Birhanie',
     title: profile?.title ?? 'Full-Stack Developer',
-    bio: profile?.bio ?? 'Driven software engineering student at ASTU specializing in full-stack web development and backend architecture. I build scalable, secure enterprise solutions and high-performance web applications designed to solve real-world problems and drive operational efficiency.',
+    bio: profile?.bio ?? "I'm Eyosiyas Fisseha, a driven Software Engineering student at ASTU specializing in full-stack web development and backend architecture. I build scalable, secure enterprise solutions and high-performance web applications designed to solve real-world problems and drive operational efficiency.",
     profile_image_url: profile?.profile_image_url ?? null,
     github_url: profile?.github_url ?? null,
     linkedin_url: profile?.linkedin_url ?? null,
@@ -202,7 +202,7 @@ export default async function Home() {
               <div className="relative w-36 h-38 rounded-t-full rounded-b-[16px] overflow-hidden shadow-md group bg-[var(--bg-card)]">
                 <img
                   src={safeProfile.profile_image_url}
-                  alt={safeProfile.full_name || 'Eyosiyas'}
+                  alt="Eyosiyas Fisseha - Full-Stack Developer"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out"
                 />
               </div>
@@ -277,7 +277,7 @@ export default async function Home() {
               <div className="relative w-[276px] h-[300px] lg:w-[320px] lg:h-[348px] rounded-t-full rounded-b-[20px] overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-500 group bg-[var(--bg-card)]">
                 <img
                   src={safeProfile.profile_image_url}
-                  alt={safeProfile.full_name || 'Eyosiyas'}
+                  alt="Eyosiyas Fisseha - Full-Stack Developer"
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-1000 ease-out"
                 />
               </div>
@@ -329,7 +329,9 @@ export default async function Home() {
               <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
                 Things <span className="text-[#2B54E8] dark:text-[#7C96FF]">I&rsquo;ve Built</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">High-performance enterprise systems &amp; web applications</p>
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5 max-w-2xl leading-relaxed">
+                Selected projects built by Eyosiyas Fisseha — including CoreZone, NexusHub, and Yolanda Salon Equipment — using React, Next.js, Node.js, PostgreSQL, and React Native.
+              </p>
             </div>
 
             <ProjectsSection projects={projects} titleFontClassName={manrope.className} />
@@ -446,16 +448,16 @@ export default async function Home() {
       <footer className="border-t transition-colors duration-300 border-[var(--border)]/60 pb-20 sm:pb-24">
         <div className="w-full md:w-[91.2%] max-w-[1055px] mx-auto px-3.5 sm:px-6 py-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <span className="font-extrabold text-sm sm:text-base tracking-wider text-[#16233B] dark:text-[#f4f6fb] whitespace-nowrap">
+            <span className="hidden sm:inline font-extrabold text-sm sm:text-base tracking-wider text-[#16233B] dark:text-[#f4f6fb] whitespace-nowrap">
               EYOSIYAS<span className="text-[#2B54E8] dark:text-[#5B7CFA]">.</span>
             </span>
             <span aria-hidden="true" className="hidden sm:inline text-[var(--text-faint)] text-xs">|</span>
-            <span className="hidden sm:inline text-xs sm:text-sm font-mono text-[var(--text-muted)] whitespace-nowrap">
+            <span className="hidden md:inline text-xs sm:text-sm font-mono text-[var(--text-muted)] whitespace-nowrap">
               Full-Stack Dev · ASTU
             </span>
-            <span aria-hidden="true" className="text-[var(--text-faint)] text-xs">|</span>
+            <span aria-hidden="true" className="hidden md:inline text-[var(--text-faint)] text-xs">|</span>
             <span className="text-xs sm:text-sm text-[var(--text-muted)] whitespace-nowrap">
-              © 2026
+              © 2027 Eyosiyas Fisseha
             </span>
           </div>
 
