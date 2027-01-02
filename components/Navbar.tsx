@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -26,6 +26,18 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
 
   const [activeSection, setActiveSection] = useState('about');
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [overlayPhase, setOverlayPhase] = useState<'idle' | 'covering' | 'revealing'>('idle');
+  const isJumpingRef = useRef(false);
+  const timersRef = useRef<number[]>([]);
+
+  const clearTransitionTimers = () => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => clearTransitionTimers();
+  }, []);
 
   const sections = useMemo(
     () =>
@@ -37,6 +49,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
+      if (isJumpingRef.current) return;
       if (window.scrollY < 100) {
         setActiveSection(sections[0]);
         return;
@@ -68,21 +81,84 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [sections]);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+  const jumpToSection = (sectionId: string) => {
     if (sectionId === 'about' && !isAdmin) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       setActiveSection('about');
       window.history.pushState(null, '', '#about');
       return;
     }
     const el = document.getElementById(sectionId);
     if (el) {
-      e.preventDefault();
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: 'instant', block: 'start' });
       setActiveSection(sectionId);
       window.history.pushState(null, '', `#${sectionId}`);
     }
+  };
+
+  const triggerSectionReveal = (sectionId: string) => {
+    const targets: HTMLElement[] =
+      sectionId === 'about' && !isAdmin
+        ? Array.from(document.querySelectorAll('main > section'))
+        : (() => {
+            const el = document.getElementById(sectionId);
+            return el ? [el] : [];
+          })();
+
+    targets.forEach((el) => {
+      el.classList.remove('section-step-reveal');
+      void el.offsetWidth;
+      el.classList.add('section-step-reveal');
+    });
+
+    timersRef.current.push(
+      window.setTimeout(() => {
+        targets.forEach((el) => el.classList.remove('section-step-reveal'));
+      }, 480)
+    );
+  };
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    const isTopJump = sectionId === 'about' && !isAdmin;
+    const targetEl = isTopJump ? null : document.getElementById(sectionId);
+    if (!isTopJump && !targetEl) return;
+
+    e.preventDefault();
+
+    const alreadyAtTarget = isTopJump
+      ? window.scrollY < 80
+      : targetEl !== null &&
+        sectionId === activeSection &&
+        Math.abs(targetEl.getBoundingClientRect().top) < 120;
+
+    if (alreadyAtTarget) return;
+
+    clearTransitionTimers();
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      jumpToSection(sectionId);
+      return;
+    }
+
+    isJumpingRef.current = true;
+    setActiveSection(sectionId);
+    setOverlayPhase('covering');
+
+    timersRef.current.push(
+      window.setTimeout(() => {
+        jumpToSection(sectionId);
+        triggerSectionReveal(sectionId);
+        setOverlayPhase('revealing');
+      }, 40)
+    );
+
+    timersRef.current.push(
+      window.setTimeout(() => {
+        setOverlayPhase('idle');
+        isJumpingRef.current = false;
+      }, 240)
+    );
   };
 
   /** Computes the macOS-style vertical wave transform and horizontal spacing based on distance from the hovered dock item. */
@@ -125,10 +201,21 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
   const viewSiteIndex = sections.length + 2;
 
   return (
-    <nav
-      aria-label="Primary"
-      className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"
-    >
+    <>
+      {overlayPhase !== 'idle' && (
+        <div
+          aria-hidden="true"
+          className={`fixed inset-0 z-40 bg-[var(--bg)] transition-opacity ${
+            overlayPhase === 'covering'
+              ? 'opacity-100 duration-75 ease-out pointer-events-auto'
+              : 'opacity-0 duration-150 ease-out pointer-events-none'
+          }`}
+        />
+      )}
+      <nav
+        aria-label="Primary"
+        className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]"
+      >
       <div
         onMouseLeave={() => setHoveredIndex(null)}
         className={`flex items-center py-1.5 sm:py-2 rounded-2xl border backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 ease-out overflow-visible bg-white/85 border-[#E5E9F0] hover:border-[#2B54E8]/30 shadow-[0_10px_35px_rgba(15,23,42,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#161D2B]/85 dark:border-[#253047] dark:hover:border-[#5B7CFA]/40 dark:shadow-[0_12px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] ${
@@ -260,6 +347,7 @@ export default function Navbar({ profileImageUrl }: NavbarProps) {
           )}
         </div>
       </div>
-    </nav>
+      </nav>
+    </>
   );
 }

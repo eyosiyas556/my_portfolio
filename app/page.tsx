@@ -287,7 +287,7 @@ export default async function Home() {
 
         {/* ── Experience & Timeline ───────────────────────────── */}
         <RevealOnScroll>
-          <section id="experience" className="scroll-mt-28 space-y-6 sm:space-y-8">
+          <section id="experience" className="scroll-mt-8 space-y-6 sm:space-y-8">
             <div>
               <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
                 Experience <span className="text-[#2B54E8] dark:text-[#7C96FF]">&amp; Education</span>
@@ -324,7 +324,7 @@ export default async function Home() {
 
         {/* ── Projects (Crystal Clear Background Images) ─────── */}
         <RevealOnScroll>
-          <section id="projects" className="scroll-mt-28 space-y-6 sm:space-y-8">
+          <section id="projects" className="scroll-mt-8 space-y-6 sm:space-y-8">
             <div>
               <h2 className={`${manrope.className} text-xl sm:text-2xl font-extrabold tracking-tight text-[#16233B] dark:text-[#f4f6fb]`}>
                 Things <span className="text-[#2B54E8] dark:text-[#7C96FF]">I&rsquo;ve Built</span>
@@ -378,7 +378,7 @@ export default async function Home() {
 
         {/* ── Contact (Map Removed, Clean Editorial 2-Column Split) ── */}
         <RevealOnScroll className="mt-5! sm:mt-8!">
-          <section id="contact" className="scroll-mt-28 pt-5 sm:pt-6">
+          <section id="contact" className="scroll-mt-8 pt-2 sm:pt-3">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
               {/* Left: Simple availability text, heading, subtitle & 3-row contact list */}
